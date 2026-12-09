@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.jannuzzelli.com.br/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.jannuzzelli.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jannuzzelli.com.br/en/"/>
+  </url>
+  <url>
+    <loc>https://www.jannuzzelli.com.br/en/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.jannuzzelli.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jannuzzelli.com.br/en/"/>
+  </url>
+  <url>
+    <loc>https://www.jannuzzelli.com.br/cv/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+</urlset>

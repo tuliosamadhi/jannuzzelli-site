@@ -18,19 +18,60 @@
     <meta name="theme-color" content="#020304">
 
     <!-- SEO & Social -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:site_name" content="Jannuzzelli">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:title" content="Jannuzzelli — Cognitive Strategic Architecture">
     <meta property="og:description"
         content="Structural cognitive reconfiguration. Decision architecture for high-complexity environments.">
-    <meta property="og:image" content="https://www.jannuzzelli.pro/assets/monogram.svg">
-    <meta property="og:url" content="https://www.jannuzzelli.pro/">
+    <meta property="og:image" content="https://www.jannuzzelli.com.br/assets/og-en.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jannuzzelli — Cognitive Strategic Architecture">
+    <meta property="og:url" content="https://www.jannuzzelli.com.br/en/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Jannuzzelli — Cognitive Strategic Architecture">
     <meta name="twitter:description" content="Structural cognitive reconfiguration.">
-    <meta name="twitter:image" content="https://www.jannuzzelli.pro/assets/monogram.svg">
-    <link rel="canonical" href="https://www.jannuzzelli.pro/">
+    <meta name="twitter:image" content="https://www.jannuzzelli.com.br/assets/og-en.jpg">
+    <link rel="canonical" href="https://www.jannuzzelli.com.br/en/">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.jannuzzelli.com.br/">
+    <link rel="alternate" hreflang="en" href="https://www.jannuzzelli.com.br/en/">
+    <link rel="alternate" hreflang="x-default" href="https://www.jannuzzelli.com.br/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://www.jannuzzelli.com.br/#org",
+          "name": "Jannuzzelli",
+          "url": "https://www.jannuzzelli.com.br/en/",
+          "logo": "https://www.jannuzzelli.com.br/assets/icon-512.png",
+          "image": "https://www.jannuzzelli.com.br/assets/og-en.jpg",
+          "email": "intelligence@jannuzzelli.pro",
+          "description": "Cognitive Strategic Architecture for decisions in high-complexity environments.",
+          "founder": { "@id": "https://www.jannuzzelli.com.br/#person" },
+          "sameAs": ["https://www.linkedin.com/company/jannuzzelli-statrategic-architecture-cognitive-systems"]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.jannuzzelli.com.br/#person",
+          "name": "Túlio Jannuzzelli",
+          "jobTitle": "Strategic & Cognitive Architect",
+          "url": "https://www.jannuzzelli.com.br/",
+          "image": "https://www.jannuzzelli.com.br/assets/profile.png",
+          "worksFor": { "@id": "https://www.jannuzzelli.com.br/#org" }
+        }
+      ]
+    }
+    </script>
 
-    <link rel="icon" type="image/svg+xml" href="../assets/monogram.svg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -40,24 +81,29 @@
 </head>
 
 <body>
-    <div class="scan-line"></div>
+    <div aria-hidden="true" class="scan-line"></div>
 
-    <div id="loader">
+    <div id="loader" aria-hidden="true">
         <div class="loader-text" id="loader-text">INITIALIZING SYSTEM...</div>
     </div>
 
-    <div class="bg-monogram"></div>
-    <div class="bg-energy"></div>
+    <div aria-hidden="true" class="bg-monogram"></div>
+    <div aria-hidden="true" class="bg-energy"></div>
 
-    <div class="cursor-dot"></div>
-    <div class="cursor-ring"></div>
+    <div aria-hidden="true" class="cursor-dot"></div>
+    <div aria-hidden="true" class="cursor-ring"></div>
 
     <div class="container">
         <header class="header">
-            <h4 class="micro-tag">COGNITIVE SYSTEM v0.9</h4>
+            <div class="brand">
+                <a href="/en/" class="brand-link" aria-label="Jannuzzelli">
+                    <img class="brand-mark" src="/assets/logo-mark.png" alt="" width="28" height="28">
+                </a>
+                <p class="micro-tag">COGNITIVE SYSTEM v0.9</p>
+            </div>
             <nav class="header-nav" aria-label="Language selection">
                 <a href="/index.html?lang=pt" class="lang-link" lang="pt-BR">PT</a>
-                <a href="/en/index.html?lang=en" class="lang-link" lang="en">EN</a>
+                <a href="/en/index.html?lang=en" class="lang-link" lang="en" aria-current="page">EN</a>
                 <a href="/cv/" class="lang-link cv-link">CV</a>
             </nav>
         </header>
@@ -855,7 +901,7 @@
         <!-- ─── PROFILE ────────────────────────────────────────── -->
         <section class="profile-section">
             <div class="profile-grid">
-                <div class="profile-image"><img src="../assets/profile.png" alt="Tulio Jannuzzelli"></div>
+                <div class="profile-image"><picture><source srcset="../assets/profile.webp" type="image/webp"><img src="../assets/profile.png" alt="Tulio Jannuzzelli" width="1024" height="1024" loading="lazy" decoding="async"></picture></div>
                 <div class="profile-content">
                     <div class="profile-text">
                         <h2>Tulio Jannuzzelli</h2>
@@ -885,6 +931,37 @@
                             award-winning organizations.</p>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- ─── JORNADA / FOTOS ──────────────────────────────────────── -->
+        <section class="journey-section" aria-labelledby="journey-title">
+            <h2 class="journey-micro" id="journey-title">IN THE FIELD</h2>
+            <div class="journey-grid">
+                <figure class="journey-item">
+                    <img src="/assets/journey-nasa-space-apps.jpg" alt="NASA International Space Apps Challenge Brazil artwork featuring Túlio Jannuzzelli as a mentor" width="800" height="800" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">Mentor</span><span class="journey-what">NASA International Space Apps Challenge Brazil</span></figcaption>
+                </figure>
+                <figure class="journey-item">
+                    <img src="/assets/journey-nasa-talks.jpg" alt="NASA Talks speaker card featuring Túlio Jannuzzelli" width="800" height="800" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">Speaker</span><span class="journey-what">NASA Talks</span></figcaption>
+                </figure>
+                <figure class="journey-item">
+                    <img src="/assets/journey-techstars.jpg" alt="Techstars Startup Weekend Ouro Preto mentorship card featuring Túlio Jannuzzelli" width="800" height="800" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">Mentor</span><span class="journey-what">Techstars Startup Weekend Ouro Preto · supported by Google for Startups</span></figcaption>
+                </figure>
+                <figure class="journey-item">
+                    <img src="/assets/journey-usp.jpg" alt="Túlio Jannuzzelli next to Daltro Garcia Pinatti on the USP campus" width="800" height="800" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">With Daltro Garcia Pinatti, PhD</span><span class="journey-what">USP · advisory and consulting</span></figcaption>
+                </figure>
+                <figure class="journey-item">
+                    <img src="/assets/journey-caos-focado.jpg" alt="Túlio Jannuzzelli at a working session in front of a wall of sticky notes" width="340" height="340" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">Partnership</span><span class="journey-what">CAOS FOCADO · MIT partner</span></figcaption>
+                </figure>
+                <figure class="journey-item">
+                    <img src="/assets/journey-livre-solucoes.jpg" alt="Túlio Jannuzzelli with Lúcio Olivetto, of LIVRE-SOLUÇÕES em MOBILIDADE" width="740" height="740" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">With Lúcio Olivetto</span><span class="journey-what">LIVRE-SOLUÇÕES em MOBILIDADE</span></figcaption>
+                </figure>
             </div>
         </section>
 
@@ -1809,8 +1886,8 @@
                         <button class="intake-submit-btn" id="intake-submit-btn" onclick="advanceStep()"
                             disabled>CONFIRM →</button>
                     </div>
-                    <div class="intake-error" id="intake-error">ERROR: could not transmit. Try
-                        intelligence@jannuzzelli.pro</div>
+                    <div class="intake-error" id="intake-error" role="alert">ERROR: could not transmit. Try
+                        <a href="mailto:intelligence@jannuzzelli.pro" id="intake-mailto">intelligence@jannuzzelli.pro</a></div>
                     <div class="intake-success" id="intake-success">
                         <div class="success-icon">_</div>
                         <div class="success-title">Protocol transmitted.</div>
@@ -1836,15 +1913,15 @@
                     ];
                     let step = 0; const answers = {};
                     const ta = document.getElementById('intake-textarea'), sb = document.getElementById('intake-submit-btn'), op = document.getElementById('intake-output'), cc = document.getElementById('intake-chars');
-                    window.onInputChange = function () { const l = ta.value.trim().length; cc.textContent = ta.value.length + ' / 600'; sb.disabled = l < 10; sb.classList.toggle('ready', l >= 10) };
+                    window.onInputChange = function () { const l = ta.value.trim().length; cc.textContent = ta.value.length + ' / 600'; const minL = step >= 5 ? 3 : 10; sb.disabled = l < minL; sb.classList.toggle('ready', l >= minL) };
                     window.onKeyDown = function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (!sb.disabled) advanceStep() } };
                     function addLog(p, t, c) { const line = document.createElement('div'); line.className = 'intake-log-line'; line.innerHTML = `<span class="log-prefix">${p}</span><span class="log-text ${c || ''}">${t}</span>`; op.appendChild(line); op.scrollTop = op.scrollHeight }
                     function updateQ(i) { const q = questions[i]; document.getElementById('active-q-label').textContent = q.label; document.getElementById('active-q-text').textContent = q.text; ta.placeholder = q.placeholder; ta.value = ''; sb.disabled = true; sb.classList.remove('ready'); cc.textContent = '0 / 600'; if (i > 0) ta.focus({ preventScroll: true }); for (let j = 0; j < 7; j++) { const d = document.getElementById('sdot-' + j); d.className = 'intake-step-dot' + (j < i ? ' done' : j === i ? ' active' : '') } }
-                    window.advanceStep = function () { const val = ta.value.trim(); if (val.length < 10) return; const q = questions[step]; answers[q.key] = val; addLog('IN', `[${q.key.toUpperCase()}] ${val.length > 60 ? val.slice(0, 60) + '...' : val}`, 'accent'); addLog('SYS', `Parameter ${step + 1} recorded.`, 'muted'); step++; if (step < questions.length) { updateQ(step); addLog('SYS', `Parameter ${step + 1}: ${questions[step].text}`, '') } else { sb.textContent = 'TRANSMITTING...'; sb.disabled = true; document.getElementById('intake-active-q').style.opacity = '.3'; ta.disabled = true; sendData() } };
+                    window.advanceStep = function () { if (step >= questions.length) { const lq = questions[questions.length - 1]; const lv = ta.value.trim(); if (lv.length >= 3) answers[lq.key] = lv; sb.textContent = 'TRANSMITTING...'; sb.disabled = true; document.getElementById('intake-active-q').style.opacity = '.3'; ta.disabled = true; document.getElementById('intake-error').classList.remove('active'); sendData(); return } const val = ta.value.trim(); if (val.length < 3) return; const q = questions[step]; answers[q.key] = val; addLog('IN', `[${q.key.toUpperCase()}] ${val.length > 60 ? val.slice(0, 60) + '...' : val}`, 'accent'); addLog('SYS', `Parameter ${step + 1} recorded.`, 'muted'); step++; if (step < questions.length) { updateQ(step); addLog('SYS', `Parameter ${step + 1}: ${questions[step].text}`, '') } else { sb.textContent = 'TRANSMITTING...'; sb.disabled = true; document.getElementById('intake-active-q').style.opacity = '.3'; ta.disabled = true; sendData() } };
                     function genRef() { return 'JNZ-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase() }
-                    async function sendData() { const ref = genRef(); const body = Object.entries(answers).map(([k, v]) => `[${k.toUpperCase()}]\n${v}`).join('\n\n---\n\n'); const payload = { _subject: `[Strategic Access EN] ${ref} — ${(answers.context || '').slice(0, 60)}`, referencia: ref, ...answers, _body: `STRATEGIC ACCESS PROTOCOL (EN)\nRef: ${ref}\n\n${body}` }; try { const res = await fetch(ACTION_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }); res.ok ? showSuccess(ref) : showError() } catch { const mb = encodeURIComponent(`STRATEGIC ACCESS PROTOCOL (EN)\nRef: ${ref}\n\n${body}`); showSuccess(ref); setTimeout(() => { window.location.href = `mailto:${INTAKE_EMAIL}?subject=Strategic Access ${ref}&body=${mb}` }, 1000) } }
+                    async function sendData() { const ref = genRef(); const body = Object.entries(answers).map(([k, v]) => `[${k.toUpperCase()}]\n${v}`).join('\n\n---\n\n'); const payload = { _subject: `[Strategic Access EN] ${ref} — ${(answers.context || '').slice(0, 60)}`, referencia: ref, ...answers, _body: `STRATEGIC ACCESS PROTOCOL (EN)\nRef: ${ref}\n\n${body}` }; const mailtoHref = `mailto:${INTAKE_EMAIL}?subject=${encodeURIComponent('Strategic Access ' + ref)}&body=${encodeURIComponent(`STRATEGIC ACCESS PROTOCOL (EN)\nRef: ${ref}\n\n${body}`)}`; try { const res = await fetch(ACTION_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) }); res.ok ? showSuccess(ref) : showError(mailtoHref) } catch { showError(mailtoHref) } }
                     function showSuccess(ref) { ['intake-active-q', 'intake-steps'].forEach(id => document.getElementById(id).style.display = 'none');['.intake-input-wrap', '.intake-divider', '.intake-controls'].forEach(s => { const el = document.querySelector(s); if (el) el.style.display = 'none' }); addLog('SYS', 'Protocol complete. Transmitting...', 'muted'); setTimeout(() => { addLog('SYS', `[${ref}] Data transmitted successfully.`, 'accent'); setTimeout(() => { document.getElementById('intake-success').classList.add('active'); document.getElementById('success-code').textContent = `REF: ${ref}` }, 600) }, 800) }
-                    function showError() { sb.textContent = 'CONFIRM →'; sb.disabled = false; document.getElementById('intake-active-q').style.opacity = '1'; ta.disabled = false; const err = document.getElementById('intake-error'); err.classList.add('active'); setTimeout(() => err.classList.remove('active'), 5000) }
+                    function showError(mailtoHref) { sb.textContent = 'CONFIRM →'; sb.disabled = false; document.getElementById('intake-active-q').style.opacity = '1'; ta.disabled = false; const link = document.getElementById('intake-mailto'); if (link && mailtoHref) link.href = mailtoHref; document.getElementById('intake-error').classList.add('active') }
                     updateQ(0);
                 })();
             </script>
@@ -1852,14 +1929,15 @@
 
         <!-- ─── FOOTER ─────────────────────────────────────────── -->
         <footer>
+            <img class="footer-mark" src="/assets/logo-mark.png" alt="Jannuzzelli" width="36" height="36" loading="lazy" decoding="async">
             <a href="mailto:intelligence@jannuzzelli.pro" class="footer-contact">intelligence@jannuzzelli.pro</a>
             <a href="/cv/" class="footer-contact">Interactive CV</a>
+            <a href="https://www.linkedin.com/company/jannuzzelli-statrategic-architecture-cognitive-systems" class="footer-contact" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <p class="footer-rights">© 2026 Jannuzzelli — All Rights Reserved</p>
         </footer>
     </div>
 
-    <canvas id="neural-canvas"></canvas>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <canvas aria-hidden="true" id="neural-canvas"></canvas>
     <script type="module" src="../script.js"></script>
 </body>
 

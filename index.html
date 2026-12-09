@@ -39,19 +39,60 @@
     <meta name="theme-color" content="#020304">
 
     <!-- SEO & Social -->
-    <meta property="og:title" content="Jannuzzelli — Cognitive Strategic Architecture">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:site_name" content="Jannuzzelli">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:title" content="Jannuzzelli — Arquitetura Cognitiva Estratégica">
     <meta property="og:description"
         content="Reconfiguração cognitiva estrutural. Arquitetura de decisão para ambientes de alta complexidade.">
-    <meta property="og:image" content="https://www.jannuzzelli.com.br/assets/monogram.svg">
+    <meta property="og:image" content="https://www.jannuzzelli.com.br/assets/og-pt.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jannuzzelli — Arquitetura Cognitiva Estratégica">
     <meta property="og:url" content="https://www.jannuzzelli.com.br/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Jannuzzelli — Cognitive Strategic Architecture">
+    <meta name="twitter:title" content="Jannuzzelli — Arquitetura Cognitiva Estratégica">
     <meta name="twitter:description" content="Reconfiguração cognitiva estrutural.">
-    <meta name="twitter:image" content="https://www.jannuzzelli.com.br/assets/monogram.svg">
+    <meta name="twitter:image" content="https://www.jannuzzelli.com.br/assets/og-pt.jpg">
     <link rel="canonical" href="https://www.jannuzzelli.com.br/">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.jannuzzelli.com.br/">
+    <link rel="alternate" hreflang="en" href="https://www.jannuzzelli.com.br/en/">
+    <link rel="alternate" hreflang="x-default" href="https://www.jannuzzelli.com.br/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://www.jannuzzelli.com.br/#org",
+          "name": "Jannuzzelli",
+          "url": "https://www.jannuzzelli.com.br/",
+          "logo": "https://www.jannuzzelli.com.br/assets/icon-512.png",
+          "image": "https://www.jannuzzelli.com.br/assets/og-pt.jpg",
+          "email": "intelligence@jannuzzelli.pro",
+          "description": "Arquitetura Cognitiva Estratégica para decisões em ambientes de alta complexidade.",
+          "founder": { "@id": "https://www.jannuzzelli.com.br/#person" },
+          "sameAs": ["https://www.linkedin.com/company/jannuzzelli-statrategic-architecture-cognitive-systems"]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.jannuzzelli.com.br/#person",
+          "name": "Túlio Jannuzzelli",
+          "jobTitle": "Strategic & Cognitive Architect",
+          "url": "https://www.jannuzzelli.com.br/",
+          "image": "https://www.jannuzzelli.com.br/assets/profile.png",
+          "worksFor": { "@id": "https://www.jannuzzelli.com.br/#org" }
+        }
+      ]
+    }
+    </script>
 
-    <link rel="icon" type="image/svg+xml" href="assets/monogram.svg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -61,23 +102,28 @@
 </head>
 
 <body>
-    <div class="scan-line"></div>
+    <div aria-hidden="true" class="scan-line"></div>
 
-    <div id="loader">
+    <div id="loader" aria-hidden="true">
         <div class="loader-text" id="loader-text">INITIALIZING SYSTEM...</div>
     </div>
 
-    <div class="bg-monogram"></div>
-    <div class="bg-energy"></div>
+    <div aria-hidden="true" class="bg-monogram"></div>
+    <div aria-hidden="true" class="bg-energy"></div>
 
-    <div class="cursor-dot"></div>
-    <div class="cursor-ring"></div>
+    <div aria-hidden="true" class="cursor-dot"></div>
+    <div aria-hidden="true" class="cursor-ring"></div>
 
     <div class="container">
         <header class="header">
-            <h4 class="micro-tag">COGNITIVE SYSTEM v0.9</h4>
+            <div class="brand">
+                <a href="/" class="brand-link" aria-label="Jannuzzelli">
+                    <img class="brand-mark" src="/assets/logo-mark.png" alt="" width="28" height="28">
+                </a>
+                <p class="micro-tag">COGNITIVE SYSTEM v0.9</p>
+            </div>
             <nav class="header-nav" aria-label="Seleção de idioma">
-                <a href="/index.html?lang=pt" class="lang-link" lang="pt-BR">PT</a>
+                <a href="/index.html?lang=pt" class="lang-link" lang="pt-BR" aria-current="page">PT</a>
                 <a href="/en/index.html?lang=en" class="lang-link" lang="en">EN</a>
                 <a href="/cv/" class="lang-link cv-link">Currículo</a>
             </nav>
@@ -1022,7 +1068,7 @@
         <section class="profile-section">
             <div class="profile-grid">
                 <div class="profile-image">
-                    <img src="assets/profile.png" alt="Túlio Jannuzzelli">
+                    <picture><source srcset="assets/profile.webp" type="image/webp"><img src="assets/profile.png" alt="Túlio Jannuzzelli" width="1024" height="1024" loading="lazy" decoding="async"></picture>
                 </div>
                 <div class="profile-content">
                     <div class="profile-text">
@@ -1057,6 +1103,37 @@
                             com organizações premiadas.</p>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- ─── JORNADA / FOTOS ──────────────────────────────────────── -->
+        <section class="journey-section" aria-labelledby="journey-title">
+            <h2 class="journey-micro" id="journey-title">EM CAMPO</h2>
+            <div class="journey-grid">
+                <figure class="journey-item">
+                    <img src="/assets/journey-nasa-space-apps.jpg" alt="Arte do NASA International Space Apps Challenge Brasil com Túlio Jannuzzelli como mentor" width="800" height="800" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">Mentor</span><span class="journey-what">NASA International Space Apps Challenge Brasil</span></figcaption>
+                </figure>
+                <figure class="journey-item">
+                    <img src="/assets/journey-nasa-talks.jpg" alt="Card de palestrante do NASA Talks com Túlio Jannuzzelli" width="800" height="800" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">Palestrante</span><span class="journey-what">NASA Talks</span></figcaption>
+                </figure>
+                <figure class="journey-item">
+                    <img src="/assets/journey-techstars.jpg" alt="Card de mentoria do Techstars Startup Weekend Ouro Preto com Túlio Jannuzzelli" width="800" height="800" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">Mentor</span><span class="journey-what">Techstars Startup Weekend Ouro Preto · apoio Google for Startups</span></figcaption>
+                </figure>
+                <figure class="journey-item">
+                    <img src="/assets/journey-usp.jpg" alt="Túlio Jannuzzelli ao lado de Daltro Garcia Pinatti no campus da USP" width="800" height="800" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">Com Daltro Garcia Pinatti, PhD</span><span class="journey-what">USP · assessoria e consultoria</span></figcaption>
+                </figure>
+                <figure class="journey-item">
+                    <img src="/assets/journey-caos-focado.jpg" alt="Túlio Jannuzzelli em sessão de trabalho diante de um painel de post-its" width="340" height="340" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">Parceria</span><span class="journey-what">CAOS FOCADO · parceira do MIT</span></figcaption>
+                </figure>
+                <figure class="journey-item">
+                    <img src="/assets/journey-livre-solucoes.jpg" alt="Túlio Jannuzzelli com Lúcio Olivetto, da LIVRE-SOLUÇÕES em MOBILIDADE" width="740" height="740" loading="lazy" decoding="async">
+                    <figcaption><span class="journey-role">Com Lúcio Olivetto</span><span class="journey-what">LIVRE-SOLUÇÕES em MOBILIDADE</span></figcaption>
+                </figure>
             </div>
         </section>
 
@@ -2086,8 +2163,8 @@
                             disabled>CONFIRMAR →</button>
                     </div>
 
-                    <div class="intake-error" id="intake-error">ERRO: não foi possível transmitir. Tente por
-                        intelligence@jannuzzelli.pro</div>
+                    <div class="intake-error" id="intake-error" role="alert">ERRO: não foi possível transmitir. Tente por
+                        <a href="mailto:intelligence@jannuzzelli.pro" id="intake-mailto">intelligence@jannuzzelli.pro</a></div>
 
                     <div class="intake-success" id="intake-success">
                         <div class="success-icon">_</div>
@@ -2170,6 +2247,19 @@
                     }
 
                     window.advanceStep = function () {
+                        if (currentStep >= questions.length) {
+                            // reenvio apos falha: mantem as respostas ja registradas
+                            const lastQ = questions[questions.length - 1];
+                            const lastVal = textarea.value.trim();
+                            if (lastVal.length >= 3) answers[lastQ.key] = lastVal;
+                            submitBtn.textContent = 'TRANSMITINDO...';
+                            submitBtn.disabled = true;
+                            document.getElementById('intake-active-q').style.opacity = '0.3';
+                            textarea.disabled = true;
+                            document.getElementById('intake-error').classList.remove('active');
+                            sendData();
+                            return;
+                        }
                         const val = textarea.value.trim();
                         if (val.length < 3) return;
                         const q = questions[currentStep];
@@ -2202,17 +2292,16 @@
                             _body: `STRATEGIC ACCESS PROTOCOL\nRef: ${ref}\n\n${body}`
                         };
 
+                        const mailtoHref = `mailto:${INTAKE_EMAIL}?subject=${encodeURIComponent('Strategic Access ' + ref)}&body=${encodeURIComponent(`STRATEGIC ACCESS PROTOCOL\nRef: ${ref}\n\n${body}`)}`;
                         try {
                             const res = await fetch(ACTION_URL, {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                                 body: JSON.stringify(payload)
                             });
-                            res.ok ? showSuccess(ref) : showError();
+                            res.ok ? showSuccess(ref) : showError(mailtoHref);
                         } catch {
-                            const mb = encodeURIComponent(`STRATEGIC ACCESS PROTOCOL\nRef: ${ref}\n\n${body}`);
-                            showSuccess(ref, true);
-                            setTimeout(() => { window.location.href = `mailto:${INTAKE_EMAIL}?subject=Strategic Access ${ref}&body=${mb}`; }, 1000);
+                            showError(mailtoHref);
                         }
                     }
 
@@ -2232,14 +2321,14 @@
                         }, 800);
                     }
 
-                    function showError() {
+                    function showError(mailtoHref) {
                         submitBtn.textContent = 'CONFIRMAR →';
                         submitBtn.disabled = false;
                         document.getElementById('intake-active-q').style.opacity = '1';
                         textarea.disabled = false;
-                        const err = document.getElementById('intake-error');
-                        err.classList.add('active');
-                        setTimeout(() => err.classList.remove('active'), 5000);
+                        const link = document.getElementById('intake-mailto');
+                        if (link && mailtoHref) link.href = mailtoHref;
+                        document.getElementById('intake-error').classList.add('active');
                     }
 
                     updateQuestion(0);
@@ -2249,15 +2338,16 @@
 
         <!-- ─── FOOTER ────────────────────────────────────────────────── -->
         <footer>
+            <img class="footer-mark" src="/assets/logo-mark.png" alt="Jannuzzelli" width="36" height="36" loading="lazy" decoding="async">
             <a href="mailto:intelligence@jannuzzelli.pro" class="footer-contact">intelligence@jannuzzelli.pro</a>
             <a href="/cv/" class="footer-contact">Currículo interativo</a>
+            <a href="https://www.linkedin.com/company/jannuzzelli-statrategic-architecture-cognitive-systems" class="footer-contact" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <p class="footer-rights">© 2026 Jannuzzelli — All Rights Reserved</p>
         </footer>
     </div>
 
-    <canvas id="neural-canvas"></canvas>
+    <canvas aria-hidden="true" id="neural-canvas"></canvas>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
     <script type="module" src="script.js"></script>
 </body>
 
