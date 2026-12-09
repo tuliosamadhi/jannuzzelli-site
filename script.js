@@ -58,7 +58,7 @@ function runLoader() {
     }
 }
 
-window.addEventListener("load", runLoader);
+if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", runLoader); } else { runLoader(); }
 
 // ====================== PROFILE ======================
 updateProfile();
@@ -213,7 +213,7 @@ const KB = {
         // When EN user types PT
         switchToPT: "Detected input in Portuguese.\n\nFor a full experience in your language:\n→ www.jannuzzelli.com.br\n\nContinuing in English...",
         // When PT user types EN
-        switchToEN: "Input em inglês detectado.\n\nPara uma experiência completa em inglês:\n→ www.jannuzzelli.pro\n\nContinuando em português..."
+        switchToEN: "Input em inglês detectado.\n\nPara uma experiência completa em inglês:\n→ www.jannuzzelli.com.br/en/\n\nContinuando em português..."
     }
 };
 
@@ -463,9 +463,20 @@ if (cursorDot && cursorRing) {
     });
 }
 
+// ====================== HERO CTA — leva ao diagnostico ======================
+function handleHeroCTA(e) {
+    const target = document.getElementById('assessment');
+    if (!target) return;
+    e.preventDefault();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+}
+
 // ====================== BIND CTAs ======================
 document.querySelectorAll('.cta').forEach(btn => {
-    btn.addEventListener('click', handleCTA);
+    btn.addEventListener('click', btn.id === 'cta-main' ? handleHeroCTA : handleCTA);
 });
 
 // ====================== REVEAL ON SCROLL ======================
@@ -479,7 +490,7 @@ if ('IntersectionObserver' in window) {
         });
     }, { threshold: 0.08 });
 
-    document.querySelectorAll('.profile-section, .content-enhancement-section, .ai-terminal-section').forEach(el => {
+    document.querySelectorAll('.profile-section, .journey-section, .content-enhancement-section, .ai-terminal-section').forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(24px)';
         el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
@@ -500,5 +511,78 @@ document.addEventListener('DOMContentLoaded', () => {
     style.textContent = `.visible { opacity: 1 !important; transform: translateY(0) !important; }`;
     document.head.appendChild(style);
 });
+
+// ====================== ACESSIBILIDADE (teclado e leitor de tela) ======================
+(function a11yEnhancers() {
+    const en = isEnglishPage;
+    const setIf = (el, k, v) => { if (el && !el.hasAttribute(k)) el.setAttribute(k, v); };
+
+    // Terminal de consulta
+    setIf(document.getElementById('ai-terminal-input'), 'aria-label',
+        en ? 'Type your strategic context' : 'Digite seu contexto estratégico');
+    const tOut = document.getElementById('ai-terminal-output');
+    setIf(tOut, 'role', 'log');
+    setIf(tOut, 'aria-live', 'polite');
+    document.querySelectorAll('.term-hint-chip').forEach(chip => {
+        setIf(chip, 'role', 'button');
+        setIf(chip, 'tabindex', '0');
+        chip.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chip.click(); }
+        });
+    });
+
+    // Diagnostico: opcoes viram um grupo de radio navegavel por teclado
+    document.querySelectorAll('.asm-question').forEach((q, qi) => {
+        const group = q.querySelector('.asm-options');
+        const label = q.querySelector('.asm-q-text');
+        if (!group) return;
+        if (label && !label.id) label.id = 'asm-q-text-' + qi;
+        group.setAttribute('role', 'radiogroup');
+        if (label) group.setAttribute('aria-labelledby', label.id);
+        const opts = Array.from(group.querySelectorAll('.asm-option'));
+        const sync = () => {
+            const sel = opts.find(o => o.classList.contains('selected'));
+            opts.forEach((o, i) => {
+                o.setAttribute('aria-checked', o === sel ? 'true' : 'false');
+                o.tabIndex = (sel ? o === sel : i === 0) ? 0 : -1;
+            });
+        };
+        opts.forEach((o, i) => {
+            o.setAttribute('role', 'radio');
+            o.addEventListener('click', sync);
+            o.addEventListener('keydown', e => {
+                if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); o.click(); return; }
+                let t = null;
+                if (e.key === 'ArrowDown' || e.key === 'ArrowRight') t = opts[(i + 1) % opts.length];
+                else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') t = opts[(i - 1 + opts.length) % opts.length];
+                if (t) { e.preventDefault(); t.focus(); t.click(); }
+            });
+        });
+        sync();
+    });
+
+    // Cards de sinais: o foco do teclado revela como o mouse
+    document.querySelectorAll('.case-card').forEach(card => {
+        const tag = card.querySelector('.case-tag');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'group');
+        if (tag) card.setAttribute('aria-label', tag.textContent.trim());
+        card.addEventListener('focus', () => {
+            let kb = true;
+            try { kb = card.matches(':focus-visible'); } catch (_) { }
+            if (kb && window.revealCase) window.revealCase(card);
+        });
+        card.addEventListener('blur', () => { if (window.hideCase) window.hideCase(card); });
+        card.addEventListener('keydown', e => { if (e.key === 'Escape' && window.hideCase) window.hideCase(card); });
+    });
+
+    // Formulario de acesso
+    const ta = document.getElementById('intake-textarea');
+    if (ta && !ta.hasAttribute('aria-labelledby')) ta.setAttribute('aria-labelledby', 'active-q-label active-q-text');
+    const iOut = document.getElementById('intake-output');
+    setIf(iOut, 'role', 'log');
+    setIf(iOut, 'aria-live', 'polite');
+    setIf(document.getElementById('intake-success'), 'role', 'status');
+})();
 
 console.log("🧠 Cognitive System v2.0 ACTIVE");

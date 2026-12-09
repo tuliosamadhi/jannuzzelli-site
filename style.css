@@ -1017,3 +1017,206 @@ svg {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* ====================== MELHORIAS 2026-12 — marca, fotos, foco e contraste ====================== */
+
+/* Marca no cabecalho e no rodape */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-link {
+    display: inline-flex;
+    line-height: 0;
+}
+
+.brand-mark {
+    display: block;
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(0 0 8px rgba(0, 196, 255, 0.35));
+}
+
+.footer-mark {
+    display: block;
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 28px;
+    filter: drop-shadow(0 0 10px rgba(0, 196, 255, 0.3));
+}
+
+.footer-contact[target="_blank"] {
+    margin-bottom: 20px;
+}
+
+/* Foto de perfil: com width/height no HTML, a altura precisa ser automatica */
+.profile-image img {
+    height: auto;
+}
+
+/* Fotos de trajetoria */
+.journey-section {
+    padding: 0 20px 120px;
+}
+
+.journey-micro {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--c-text-muted);
+    margin-bottom: 28px;
+}
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.journey-item {
+    margin: 0;
+    min-width: 0;
+}
+
+.journey-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 0.5px solid rgba(255, 255, 255, 0.1);
+    filter: saturate(0.92) brightness(0.95);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+}
+
+.journey-item:hover img {
+    border-color: rgba(0, 196, 255, 0.45);
+    box-shadow: 0 0 44px rgba(0, 196, 255, 0.16);
+    filter: none;
+}
+
+.journey-item figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+}
+
+.journey-role {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(0, 196, 255, 0.88);
+}
+
+.journey-what {
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--c-text-mid);
+}
+
+@media (max-width: 900px) {
+    .journey-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .journey-section {
+        padding: 0 16px 88px;
+    }
+
+    .journey-grid {
+        gap: 14px;
+    }
+
+    .journey-what {
+        font-size: 12px;
+    }
+}
+
+/* Foco visivel para teclado */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="radio"]:focus-visible,
+.case-card:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+}
+
+.terminal-input-row:focus-within,
+.intake-input-wrap:focus-within {
+    outline: 1px solid rgba(0, 196, 255, 0.6);
+    outline-offset: 4px;
+}
+
+/* Erro do formulario: e-mail clicavel e contraste */
+body .intake-error {
+    color: rgba(255, 122, 104, 0.95);
+}
+
+.intake-error a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Contraste minimo AA (4.5:1) nos textos pequenos que ficavam abaixo */
+:root {
+    --c-text-muted: rgba(255, 255, 255, 0.6);
+}
+
+body .asm-option-score,
+body .intake-char-count,
+body .asm-btn-hint,
+body .intake-micro,
+body .log-prefix,
+body .cases-micro,
+body .case-tag,
+body .tbar-title,
+body .log-text.muted,
+body .active-q-label,
+body .asm-micro,
+body .asm-progress-label,
+body .asm-q-number,
+body .case-metric-unit,
+body .intake-prompt,
+body .case-enc-hint,
+body .case-context,
+body .asm-score-label,
+body .asm-score-markers span,
+body .asm-dim-label,
+body .asm-cta-pre,
+body .asm-restart,
+body .asm-analysis-title {
+    color: rgba(255, 255, 255, 0.56);
+}
+
+body .asm-restart:hover {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+body .cases-disclaimer,
+body .intake-sub,
+body .footer-rights,
+body .term-hint-chip,
+body .micro-tag,
+body .terminal-title,
+body .terminal-line-prefix,
+body .prompt,
+body p.experience,
+body .cases-footer-text,
+body .footer-contact,
+body .asm-sub {
+    color: rgba(255, 255, 255, 0.62);
+}
