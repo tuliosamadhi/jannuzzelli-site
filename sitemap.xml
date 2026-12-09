@@ -16,4 +16,16 @@
     <loc>https://www.jannuzzelli.com.br/cv/</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
+  <url>
+    <loc>https://www.jannuzzelli.com.br/privacidade/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.jannuzzelli.com.br/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jannuzzelli.com.br/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://www.jannuzzelli.com.br/en/privacy/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.jannuzzelli.com.br/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.jannuzzelli.com.br/en/privacy/"/>
+  </url>
 </urlset>

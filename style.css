@@ -1220,3 +1220,39 @@ body .footer-contact,
 body .asm-sub {
     color: rgba(255, 255, 255, 0.62);
 }
+
+
+/* ====================== INTEGRIDADE — notas de transparência ====================== */
+.terminal-note,
+.asm-method-note,
+.intake-privacy {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.7;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.56);
+}
+
+.terminal-note {
+    margin: 14px 0 0;
+    padding: 0 4px;
+}
+
+.asm-method-note {
+    margin: 16px 0 0;
+}
+
+.intake-privacy {
+    margin: 18px 0 0;
+    padding: 0 28px;
+}
+
+.intake-privacy a {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.intake-privacy a:hover {
+    color: var(--c-accent);
+}
