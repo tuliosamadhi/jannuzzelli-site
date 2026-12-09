@@ -157,12 +157,12 @@ const KB = {
         pt: [
             "Atuação em ecossistemas de inovação internacionais: MIT, NASA, Google, Distrito. Organizações premiadas em setores de alta complexidade: financeiro, saúde, tecnologia, consumo e inovação corporativa.",
             "Mais de uma década operando em ambientes onde as ferramentas convencionais de gestão chegam ao seu limite. O diferencial não é o histórico — é a capacidade de ver o que o sistema não consegue ver de dentro.",
-            "Os casos documentados no site são fragmentos de intervenções reais. Os setores incluem gestão de ativos, SaaS B2B, redes hospitalares, empresas familiares e hubs de inovação corporativa.\n\n→ Qual setor ou tipo de problema é mais próximo do seu contexto?"
+            "Os casos apresentados no site são ilustrativos e compostos; detalhes e métricas foram adaptados para demonstração. Os setores incluem gestão de ativos, SaaS B2B, redes hospitalares, empresas familiares e hubs de inovação corporativa.\n\n→ Qual setor ou tipo de problema é mais próximo do seu contexto?"
         ],
         en: [
             "Operations in international innovation ecosystems: MIT, NASA, Google, Distrito. Award-winning organizations across high-complexity sectors: financial, healthcare, technology, consumer, and corporate innovation.",
             "Over a decade operating in environments where conventional management tools reach their limit. The differentiator isn't the track record — it's the ability to see what the system cannot see from within.",
-            "The documented cases on this site are fragments of real interventions. Sectors include asset management, SaaS B2B, hospital networks, family businesses, and corporate innovation hubs.\n\n→ Which sector or problem type is closest to your context?"
+            "The cases presented on this site are illustrative composites; details and metrics have been adapted for demonstration. Sectors include asset management, SaaS B2B, hospital networks, family businesses, and corporate innovation hubs.\n\n→ Which sector or problem type is closest to your context?"
         ]
     },
 
@@ -198,12 +198,12 @@ const KB = {
     fallback: {
         pt: [
             "Sistema cognitivo ativo. O que você digitou não corresponde a um gatilho conhecido — mas isso é interessante.\n\nTente: 'ARAM', 'como funciona', 'preço', 'estratégia', 'decisão', 'complexidade', 'contato'\n\nOu simplesmente descreva o que está travado no seu ambiente agora.",
-            "Input registrado. Para navegar este sistema de forma mais eficiente:\n\n→ 'ARAM' — sobre o método\n→ 'processo' — como funciona\n→ 'casos' — resultados reais\n→ 'contato' — próximo passo\n→ 'preço' — estrutura de engajamento",
+            "Input registrado. Para navegar este sistema de forma mais eficiente:\n\n→ 'ARAM' — sobre o método\n→ 'processo' — como funciona\n→ 'casos' — casos ilustrativos\n→ 'contato' — próximo passo\n→ 'preço' — estrutura de engajamento",
             "Sinal detectado — frequência não reconhecida. Seja mais específico sobre o que você está buscando: método, processo, resultados, ou quer iniciar um diagnóstico direto?"
         ],
         en: [
             "Cognitive system active. What you typed doesn't correspond to a known trigger — but that's interesting.\n\nTry: 'ARAM', 'how it works', 'price', 'strategy', 'decision', 'complexity', 'contact'\n\nOr simply describe what's stuck in your environment right now.",
-            "Input registered. To navigate this system more efficiently:\n\n→ 'ARAM' — about the method\n→ 'process' — how it works\n→ 'cases' — real results\n→ 'contact' — next step\n→ 'price' — engagement structure",
+            "Input registered. To navigate this system more efficiently:\n\n→ 'ARAM' — about the method\n→ 'process' — how it works\n→ 'cases' — illustrative cases\n→ 'contact' — next step\n→ 'price' — engagement structure",
             "Signal detected — unrecognized frequency. Be more specific about what you're looking for: method, process, results, or do you want to initiate a direct diagnostic?"
         ]
     },
