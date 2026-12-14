@@ -1093,7 +1093,7 @@
                         }
                         nodes.forEach((n, k) => { n.classList.toggle('marked', k === marked); n.setAttribute('aria-pressed', k === marked ? 'true' : 'false'); });
                         cta.hidden = marked < 0;
-                        try { marked >= 0 ? sessionStorage.setItem('jnz_stall', String(marked)) : sessionStorage.removeItem('jnz_stall'); } catch (_) {}
+                        try { marked >= 0 ? sessionStorage.setItem('jnz_stall', String(marked)) : sessionStorage.removeItem('jnz_stall'); } catch (_) {} document.dispatchEvent(new CustomEvent('jnz:stall', { detail: marked }));
                     }
                     window.__jnzClearStall = function () { marked = -1; syncIntake(); if (shown >= 0) show(shown); };
 
@@ -1142,6 +1142,226 @@
         </section>
 
         <!-- ─── AI TERMINAL ───────────────────────────────────────────── -->
+                <!-- ─── RASCUNHO DO MAPA / MAP DRAFT ───────────────────────────── -->
+        <section class="jnz-map" id="rascunho" aria-labelledby="map-title">
+            <div class="map-container">
+                <div class="flow-micro">SEU RASCUNHO · 2 MINUTOS · FICA NO SEU NAVEGADOR</div>
+                <h2 class="flow-title" id="map-title">Desenhe, em dois minutos,<br>como uma decisão sua<br>realmente caminha.</h2>
+                <p class="flow-sub">Nomeie quem faz cada passo. O rascunho mostra onde ninguém está nomeado, onde tudo passa pela mesma pessoa e quantas vezes a decisão muda de mãos. Nada sai do seu navegador até você pedir. Se você marcou um passo no caminho acima, ele já vem marcado aqui.</p>
+                <div class="map-grid">
+                    <div class="map-form">
+                        <label class="map-dec-label" for="map-decision">A DECISÃO</label>
+                        <input id="map-decision" class="map-input map-input-lg" type="text" maxlength="120" autocomplete="off" placeholder="ex: comprar a nova linha de produção">
+                        <div id="map-rows" class="map-rows"></div>
+                        <p class="map-hint">Use papéis, não nomes de pessoas (ex.: dono, financeiro, gerente de produção). Escreva “?” quando ninguém souber dizer.</p>
+                    </div>
+                    <div class="map-preview">
+                        <canvas id="map-canvas" width="1200" height="1700" role="img"></canvas>
+                        <ul class="map-insights" id="map-insights" aria-live="polite"></ul>
+                        <div class="map-actions">
+                            <a href="#intake" id="map-send" class="flow-cta" aria-disabled="true">LEVAR ESTE RASCUNHO PARA A CONVERSA →</a>
+                            <button type="button" id="map-dl" class="flow-mark" aria-disabled="true">BAIXAR PNG</button>
+                            <button type="button" id="map-clear" class="map-clear" hidden>LIMPAR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script>
+(function () {
+    const L = {"names": ["Sinal", "Enquadramento", "Informação", "Alternativas", "Julgamento", "Autorização", "Execução", "Verificação"], "prompts": ["quem percebe que é preciso decidir?", "quem define a pergunta a responder?", "quem reúne os dados?", "quem propõe as opções?", "quem pesa critérios e riscos?", "quem diz sim ou não?", "quem executa?", "quem confere depois?"], "stall_tag": "ONDE TRAVA", "gap": "lacuna: ninguém nomeado", "empty": "a preencher", "decision_ph": "Qual decisão está parada?", "a_decision": "A DECISÃO", "a_insights": "O QUE ESTE RASCUNHO JÁ MOSTRA", "a_fill": "Preencha ao menos dois passos para ver o que o rascunho mostra.", "example_tag": "EXEMPLO ILUSTRATIVO · PREENCHA AO LADO", "foot1": "Rascunho de dois minutos, feito por quem vive a decisão.", "foot2": "O mapa da Jannuzzelli parte de decisões reais e de conversas com quem participou.", "sig": "Antes do plano, a decisão.", "draft": "RASCUNHO", "sent": "✓ RASCUNHO ANEXADO À CONVERSA", "send": "LEVAR ESTE RASCUNHO PARA A CONVERSA →", "chip": "RASCUNHO DO MAPA ANEXADO", "steps_word": "passos", "file": "rascunho-mapa-da-decisao.png", "lang": "pt-BR", "i_gaps": "{n} {w} sem ninguém nomeado.", "i_auth": " Inclusive a autorização: sem isso, a decisão pode ficar sem palavra final.", "i_ver": " Inclusive a verificação: ninguém confere depois.", "i_conc": "“{r}” aparece em {n} dos 8 passos: tudo passa pela mesma pessoa.", "i_hand": "A decisão muda de mãos {n} {t} ao longo do caminho.", "ex": {"decision": "Comprar a nova linha de produção", "roles": ["gerente de produção", "sócio A", "financeiro", "", "sócio A", "?", "gerente de produção", ""], "stall": 5}, "i_stall": (n, r) => 'Você marcou “' + n + '” como o ponto onde trava' + (r === null ? ', e ali ninguém está nomeado.' : r ? ', e ali quem age é “' + r + '”.' : '.')};
+    const cv = document.getElementById('map-canvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const W = 1200, H = 1700;
+    const decEl = document.getElementById('map-decision');
+    const rowsEl = document.getElementById('map-rows');
+    const insEl = document.getElementById('map-insights');
+    const dlBtn = document.getElementById('map-dl');
+    const sendBtn = document.getElementById('map-send');
+    const clrBtn = document.getElementById('map-clear');
+    const UNKNOWN = /^(\?+|n[aã]o sei|n[aã]o h[aá]|ningu[eé]m|nobody|no one|unknown|don'?t know|dunno|none)$/i;
+    const SANS = '"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",sans-serif';
+    const MONO = '"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace';
+    const inputs = [];
+    let touched = false, stall = -1;
+
+    try { const s = sessionStorage.getItem('jnz_stall'); if (s !== null && +s >= 0 && +s < 8) stall = +s; } catch (_) {}
+
+    L.names.forEach((n, i) => {
+        const row = document.createElement('div'); row.className = 'map-row';
+        const lab = document.createElement('label'); lab.htmlFor = 'map-r' + i;
+        const num = document.createElement('span'); num.className = 'map-row-num'; num.textContent = String(i + 1).padStart(2, '0');
+        lab.appendChild(num); lab.appendChild(document.createTextNode(' ' + n));
+        const inp = document.createElement('input');
+        inp.id = 'map-r' + i; inp.type = 'text'; inp.maxLength = 60; inp.autocomplete = 'off'; inp.placeholder = L.prompts[i]; inp.className = 'map-input';
+        inp.addEventListener('input', onInput);
+        row.appendChild(lab); row.appendChild(inp); rowsEl.appendChild(row); inputs.push(inp);
+    });
+    decEl.addEventListener('input', onInput);
+
+    try {
+        const saved = JSON.parse(sessionStorage.getItem('jnz_map') || 'null');
+        if (saved && Array.isArray(saved.r)) {
+            decEl.value = saved.d || ''; saved.r.slice(0, 8).forEach((v, i) => { inputs[i].value = v || ''; });
+            touched = !!(saved.d || saved.r.some(Boolean));
+        }
+    } catch (_) {}
+
+    document.addEventListener('jnz:stall', e => { stall = (typeof e.detail === 'number') ? e.detail : -1; draw(); });
+
+    function onInput() {
+        touched = true;
+        try { sessionStorage.setItem('jnz_map', JSON.stringify({ d: decEl.value, r: inputs.map(i => i.value) })); } catch (_) {}
+        draw();
+    }
+
+    function model() {
+        if (!touched) return { d: L.ex.decision, r: L.ex.roles.slice(), s: L.ex.stall, ex: true };
+        return { d: decEl.value.trim(), r: inputs.map(i => i.value.trim()), s: stall, ex: false };
+    }
+    const norm = s => s.toLowerCase().replace(/\s+/g, ' ').trim();
+    const isGap = s => UNKNOWN.test(s.trim());
+
+    function insights(m) {
+        const ans = m.r.map((r, i) => ({ r, i })).filter(x => x.r);
+        if (ans.length < 2) return [L.a_fill];
+        const out = [];
+        if (m.s >= 0) {
+            const r = m.r[m.s];
+            out.push(L.i_stall(L.names[m.s], (!r) ? '' : isGap(r) ? null : r));
+        }
+        const gaps = ans.filter(x => isGap(x.r));
+        if (gaps.length) {
+            let t = L.i_gaps.replace('{n}', gaps.length).replace('{w}', 'dos 8 passos');
+            if (gaps.some(g => g.i === 5)) t += L.i_auth; else if (gaps.some(g => g.i === 7)) t += L.i_ver;
+            out.push(t);
+        }
+        const cnt = {}; ans.filter(x => !isGap(x.r)).forEach(x => { const k = norm(x.r); (cnt[k] = cnt[k] || { n: 0, r: x.r }).n++; });
+        const top = Object.values(cnt).sort((a, b) => b.n - a.n)[0];
+        if (top && top.n >= 3) out.push(L.i_conc.replace('{r}', top.r).replace('{n}', top.n));
+        let hand = 0, prev = null;
+        ans.filter(x => !isGap(x.r)).forEach(x => { const k = norm(x.r); if (prev !== null && k !== prev) hand++; prev = k; });
+        if (hand > 0 && out.length < 3) out.push(L.i_hand.replace('{n}', hand).replace('{t}', (hand === 1 ? 'vez' : 'vezes')));
+        return out.slice(0, 3);
+    }
+
+    function wrap(text, maxW, maxLines) {
+        const words = text.split(/\s+/).filter(Boolean), lines = []; let cur = '';
+        for (const w of words) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+        if (cur) lines.push(cur);
+        if (lines.length > maxLines) { lines.length = maxLines; let l = lines[maxLines - 1]; while (ctx.measureText(l + '…').width > maxW && l.length) l = l.slice(0, -1); lines[maxLines - 1] = l + '…'; }
+        return lines;
+    }
+    const f = (w, s, fam) => `${w} ${s}px ${fam}`;
+    function sp(px) { try { ctx.letterSpacing = px + 'px'; } catch (_) {} }
+
+    function draw() {
+        const m = model();
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#020304'; ctx.fillRect(0, 0, W, H);
+        const g = ctx.createRadialGradient(W * .78, 120, 10, W * .78, 120, 700); g.addColorStop(0, 'rgba(0,196,255,.09)'); g.addColorStop(1, 'rgba(0,196,255,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1; ctx.strokeRect(24.5, 24.5, W - 49, H - 49);
+        ctx.textBaseline = 'alphabetic';
+        // header
+        ctx.font = f(500, 22, MONO); sp(5); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.textAlign = 'left'; ctx.fillText('JANNUZZELLI', 70, 92);
+        ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.textAlign = 'right'; sp(3); ctx.font = f(400, 18, MONO);
+        ctx.fillText(L.draft + ' · ' + new Date().toLocaleDateString(L.lang), W - 70, 92);
+        // decision
+        ctx.textAlign = 'left'; ctx.font = f(500, 20, MONO); sp(4); ctx.fillStyle = '#00c4ff'; ctx.fillText(L.a_decision, 70, 170);
+        if (m.ex) {
+            sp(3); ctx.font = f(500, 17, MONO); const tw = ctx.measureText(L.example_tag).width;
+            ctx.strokeStyle = 'rgba(255,180,84,.7)'; ctx.strokeRect(W - 70 - tw - 24, 148, tw + 24, 34);
+            ctx.fillStyle = '#ffb454'; ctx.textAlign = 'right'; ctx.fillText(L.example_tag, W - 82, 171); ctx.textAlign = 'left';
+        }
+        sp(-1); ctx.font = f(600, 56, SANS);
+        const dtxt = m.d || L.decision_ph; ctx.fillStyle = m.d ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.3)';
+        wrap(dtxt, 1060, 2).forEach((ln, i) => ctx.fillText(ln, 70, 245 + i * 66));
+        // path
+        const y0 = 400, rh = 100, nx = 120;
+        ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(nx, y0); ctx.lineTo(nx, y0 + 7 * rh); ctx.stroke();
+        // handoff marks
+        let prevI = -1;
+        m.r.forEach((r, i) => {
+            if (!r || isGap(r)) return;
+            if (prevI >= 0 && norm(m.r[prevI]) !== norm(r)) {
+                const ym = y0 + ((prevI + i) / 2) * rh; ctx.save(); ctx.translate(nx, ym); ctx.rotate(Math.PI / 4);
+                ctx.fillStyle = '#020304'; ctx.strokeStyle = 'rgba(0,196,255,.75)'; ctx.lineWidth = 1.5; ctx.fillRect(-7, -7, 14, 14); ctx.strokeRect(-7, -7, 14, 14); ctx.restore();
+            }
+            prevI = i;
+        });
+        m.r.forEach((r, i) => {
+            const y = y0 + i * rh, gap = r && isGap(r), empty = !r, isStall = i === m.s;
+            // node
+            ctx.save();
+            if (isStall) { ctx.shadowColor = 'rgba(255,180,84,.7)'; ctx.shadowBlur = 24; }
+            ctx.beginPath(); ctx.arc(nx, y, 17, 0, Math.PI * 2); ctx.fillStyle = '#020304'; ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = isStall ? '#ffb454' : (r && !gap) ? '#00c4ff' : 'rgba(255,255,255,.3)';
+            if (gap || empty) ctx.setLineDash([4, 4]); ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
+            if (r && !gap || isStall) { ctx.beginPath(); ctx.arc(nx, y, 6, 0, Math.PI * 2); ctx.fillStyle = isStall ? '#ffb454' : '#00c4ff'; ctx.fill(); }
+            // text
+            ctx.textAlign = 'left'; sp(2); ctx.font = f(400, 18, MONO); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillText(String(i + 1).padStart(2, '0'), 175, y - 4);
+            sp(-.5); ctx.font = f(600, 34, SANS); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillText(L.names[i], 225, y - 2);
+            sp(0);
+            if (empty) { ctx.font = f(400, 24, SANS); ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillText('— ' + L.empty, 225, y + 34); }
+            else if (gap) { ctx.font = 'italic 400 24px ' + SANS; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillText('— ' + L.gap, 225, y + 34); }
+            else { ctx.font = f(400, 26, SANS); ctx.fillStyle = 'rgba(0,196,255,.95)'; wrap(r, 640, 1).forEach(ln => ctx.fillText(ln, 225, y + 34)); }
+            if (isStall) {
+                sp(3); ctx.font = f(500, 18, MONO); const tw = ctx.measureText(L.stall_tag).width;
+                ctx.fillStyle = 'rgba(255,180,84,.12)'; ctx.fillRect(W - 70 - tw - 28, y - 22, tw + 28, 40);
+                ctx.strokeStyle = '#ffb454'; ctx.lineWidth = 1; ctx.strokeRect(W - 70 - tw - 28 + .5, y - 22 + .5, tw + 27, 39);
+                ctx.fillStyle = '#ffb454'; ctx.textAlign = 'right'; ctx.fillText(L.stall_tag, W - 84, y + 4); ctx.textAlign = 'left';
+            }
+        });
+        // insights
+        const ins = insights(m);
+        ctx.textAlign = 'left'; sp(4); ctx.font = f(500, 19, MONO); ctx.fillStyle = '#00c4ff'; ctx.fillText(L.a_insights, 70, 1270);
+        sp(0); ctx.font = f(400, 27, SANS); ctx.fillStyle = 'rgba(255,255,255,.82)';
+        let yy = 1318; ins.forEach(t => { wrap(t, 1020, 2).forEach((ln, k) => { ctx.fillText((k === 0 ? '— ' : '   ') + ln, 70, yy); yy += 38; }); yy += 6; });
+        // footer
+        ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.moveTo(70, 1565); ctx.lineTo(W - 70, 1565); ctx.stroke();
+        ctx.font = f(400, 21, SANS); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillText(L.foot1, 70, 1600); ctx.fillText(L.foot2, 70, 1630);
+        sp(3); ctx.font = f(500, 18, MONO); ctx.fillStyle = '#00c4ff'; ctx.textAlign = 'left'; ctx.fillText(L.sig.toUpperCase(), 70, 1658);
+        sp(0); ctx.textAlign = 'left';
+        // outside canvas
+        insEl.innerHTML = ''; ins.forEach(t => { const li = document.createElement('li'); li.textContent = t; insEl.appendChild(li); });
+        cv.setAttribute('aria-label', (m.d || L.decision_ph) + '. ' + ins.join(' '));
+        const has = !m.ex;
+        [dlBtn, sendBtn].forEach(b => b.setAttribute('aria-disabled', has ? 'false' : 'true'));
+        clrBtn.hidden = !has;
+    }
+
+    function summary() {
+        const m = model(); const lines = [];
+        if (m.d) lines.push(L.a_decision + ': ' + m.d);
+        m.r.forEach((r, i) => { if (r) lines.push(String(i + 1).padStart(2, '0') + ' ' + L.names[i] + ': ' + r + (i === m.s ? ' [' + L.stall_tag + ']' : '')); });
+        if (m.s >= 0 && !m.r[m.s]) lines.push('[' + L.stall_tag + ']: ' + L.names[m.s]);
+        return lines.join('\n').slice(0, 700);
+    }
+
+    dlBtn.addEventListener('click', e => {
+        e.preventDefault(); if (dlBtn.getAttribute('aria-disabled') === 'true') return;
+        cv.toBlob(b => { if (!b) return; const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = L.file; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2500); }, 'image/png');
+    });
+    sendBtn.addEventListener('click', e => {
+        if (sendBtn.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+        window.__jnzMap = summary();
+        const chip = document.getElementById('intake-map'), chipN = document.getElementById('intake-map-n');
+        if (chipN) chipN.textContent = inputs.filter(i => i.value.trim()).length + ' ' + L.steps_word; if (chip) chip.hidden = false;
+        sendBtn.textContent = L.sent;
+    });
+    window.__jnzClearMap = function () { window.__jnzMap = ''; const chip = document.getElementById('intake-map'); if (chip) chip.hidden = true; sendBtn.textContent = L.send; };
+    clrBtn.addEventListener('click', () => {
+        decEl.value = ''; inputs.forEach(i => { i.value = ''; }); touched = false; window.__jnzClearMap();
+        try { sessionStorage.removeItem('jnz_map'); } catch (_) {} draw();
+    });
+
+    draw();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+        </section>
+
         <section class="section ai-terminal-section">
             <div class="terminal-window">
                 <div class="terminal-header">
@@ -2201,6 +2421,7 @@
                     <div class="intake-title">Comece pela decisão<br>que está parada.</div>
                     <div class="intake-sub">Algumas perguntas curtas para eu chegar à primeira conversa já conhecendo o seu contexto. Não é um pedido de proposta: é o ponto de partida.</div>
                     <div class="intake-stall" id="intake-stall" hidden><span class="intake-stall-label">PONTO MARCADO NO FLUXO</span> <strong id="intake-stall-name"></strong> <button type="button" class="intake-stall-clear" onclick="window.__jnzClearStall && window.__jnzClearStall()">limpar</button></div>
+                    <div class="intake-stall" id="intake-map" hidden><span class="intake-stall-label">RASCUNHO DO MAPA ANEXADO</span> <strong id="intake-map-n"></strong> <button type="button" class="intake-stall-clear" onclick="window.__jnzClearMap && window.__jnzClearMap()">remover</button></div>
                 </div>
 
                 <div class="intake-terminal" id="intake-terminal">
@@ -2376,11 +2597,11 @@
                         const body = Object.entries(answers).map(([k, v]) => `[${k.toUpperCase()}]\n${v}`).join('\n\n---\n\n');
                         const payload = {
                             _subject: `[Conversa inicial] ${ref} — ${(answers.contexto || '').slice(0, 60)}`,
-                            referencia: ref, ponto_de_travamento: window.__jnzStall || '', ...answers,
-                            _body: `CONVERSA INICIAL\nRef: ${ref}${window.__jnzStall ? '\nPonto marcado no fluxo: ' + window.__jnzStall : ''}\n\n${body}`
+                            referencia: ref, ponto_de_travamento: window.__jnzStall || '', rascunho_do_mapa: window.__jnzMap || '', ...answers,
+                            _body: `CONVERSA INICIAL\nRef: ${ref}${window.__jnzStall ? '\nPonto marcado no fluxo: ' + window.__jnzStall : ''}${window.__jnzMap ? '\nRascunho do mapa:\n' + window.__jnzMap : ''}\n\n${body}`
                         };
 
-                        const mailtoHref = `mailto:${INTAKE_EMAIL}?subject=${encodeURIComponent('Conversa inicial ' + ref)}&body=${encodeURIComponent(`CONVERSA INICIAL\nRef: ${ref}${window.__jnzStall ? '\nPonto marcado no fluxo: ' + window.__jnzStall : ''}\n\n${body}`)}`;
+                        const mailtoHref = `mailto:${INTAKE_EMAIL}?subject=${encodeURIComponent('Conversa inicial ' + ref)}&body=${encodeURIComponent(`CONVERSA INICIAL\nRef: ${ref}${window.__jnzStall ? '\nPonto marcado no fluxo: ' + window.__jnzStall : ''}${window.__jnzMap ? '\nRascunho do mapa:\n' + window.__jnzMap : ''}\n\n${body}`)}`;
                         try {
                             const res = await fetch(ACTION_URL, {
                                 method: 'POST',
