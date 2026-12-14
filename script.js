@@ -33,14 +33,14 @@ const sequence = isEnglishPage
         "Mapping Cognitive Layers...",
         "Synchronizing Intelligence...",
         "Calibrating Strategic Perception...",
-        "Access Protocol Ready"
+        "Ready"
     ]
     : [
         "INICIALIZANDO SISTEMA...",
         "Mapeando Camadas Cognitivas...",
         "Sincronizando Inteligência...",
         "Calibrando Percepção Estratégica...",
-        "Protocolo de Acesso Pronto"
+        "Pronto"
     ];
 
 let step = 0;
@@ -82,17 +82,17 @@ function detectLanguage(query) {
 
 // ====================== KNOWLEDGE BASE — BILINGUE ======================
 const KB = {
-    // ARAM Method
+    // Método (descrição pública; sem nomes internos)
     aram: {
         pt: [
-            "O Método ARAM é um framework proprietário de arquitetura cognitiva estratégica, desenvolvido em 2020. Não é consultoria — é intervenção na estrutura onde as decisões são formadas.\n\n→ Qual aspecto do ARAM te interessa mais: o processo, os resultados ou os contextos de aplicação?",
-            "ARAM: Análise-Reconfiguração-Arquitetura-Movimento. Um framework de quatro fases que identifica os padrões cognitivos que travam sistemas de decisão em ambientes de alta complexidade.\n\n→ Você pode descrever qual tipo de travamento enfrenta agora?",
-            "O ARAM foi construído para ambientes onde os modelos convencionais de gestão são insuficientes — onde a causa real dos travamentos não é visível de dentro do sistema.\n\n→ Isso ressoa com algo no seu ambiente atual?"
+            "A Arquitetura Cognitiva Estratégica é o jeito como a Jannuzzelli mapeia e redesenha a forma de uma empresa perceber, decidir e aprender quando muda de escala. Ela parte de decisões reais, não do organograma.\n\n→ Qual decisão da sua empresa você gostaria de ver mapeada?",
+            "Na prática: reconstruo como algumas decisões recentes foram tomadas — quem propôs, quem concordou, quem decidiu, quem executou — e comparo com o que está no papel. O resultado é um mapa de uma página.\n\n→ Quer ver o caminho que uma decisão percorre? Está logo acima, no fluxo.",
+            "O método não substitui a sua estratégia nem decide por você. Ele torna visível como a empresa decide hoje, para que a próxima escala não herde os mesmos atritos.\n\n→ Isso ressoa com algo no seu ambiente atual?"
         ],
         en: [
-            "The ARAM Method is a proprietary framework for cognitive strategic architecture, developed in 2020. It's not consulting — it's intervention at the level where decisions are formed.\n\n→ Which aspect of ARAM interests you most: the process, the outcomes, or the application contexts?",
-            "ARAM: Analysis-Reconfiguration-Architecture-Movement. A four-phase framework that identifies cognitive patterns blocking decision systems in high-complexity environments.\n\n→ Can you describe the type of blockage you're currently facing?",
-            "ARAM was built for environments where conventional management models are insufficient — where the real causes of dysfunction are not visible from inside the system.\n\n→ Does this resonate with something in your current environment?"
+            "Cognitive Strategic Architecture is how Jannuzzelli maps and redesigns the way a company perceives, decides, and learns when it changes scale. It starts from real decisions, not from the org chart.\n\n→ Which decision in your company would you like to see mapped?",
+            "In practice: I reconstruct how a few recent decisions were made — who proposed, who agreed, who decided, who executed — and compare that with what is on paper. The result is a one-page map.\n\n→ Want to see the path a decision travels? It is right above, in the flow.",
+            "The method does not replace your strategy or decide for you. It makes visible how the company decides today, so the next scale does not inherit the same friction.\n\n→ Does this resonate with something in your current environment?"
         ]
     },
 
@@ -113,68 +113,68 @@ const KB = {
     // Decision / Decisão
     decision: {
         pt: [
-            "Decisões não travam por falta de dados. Travam por arquiteturas cognitivas incompatíveis operando o mesmo problema — ou por pressão sistêmica que anula a capacidade de agir sobre o que já é sabido.\n\n→ Sua decisão travada precisa de mais informação ou de reconfiguração do ambiente que decide?",
-            "Existe uma diferença entre decisão adiada e decisão bloqueada. Decisão adiada pode ser resolvida com clareza e urgência. Decisão bloqueada requer intervenção na estrutura.\n\n→ O que acontece quando você tenta avançar a decisão?",
-            "O momento mais custoso em qualquer sistema de decisão é quando a janela de intervenção está aberta mas não é reconhecida como tal. Cada semana de inação amplifica o custo.\n\n→ Há quanto tempo esse bloqueio existe?"
+            "Decisões raramente travam por falta de dados. Mais comum: ninguém sabe quem tem a palavra final, cada pessoa responde a uma pergunta diferente, ou a decisão muda de forma até chegar a quem executa.\n\n→ A sua decisão parada precisa de mais informação ou de mais clareza sobre quem decide?",
+            "Existe diferença entre decisão adiada e decisão sem dono. A adiada pede data e prioridade. A sem dono pede que alguém seja nomeado, com critério e prazo.\n\n→ O que acontece quando alguém tenta fechar essa decisão?",
+            "Um bom começo é contar uma decisão que travou: quem trouxe o assunto, quem opinou, quem poderia ter dito sim, onde ela parou.\n\n→ Se quiser, marque no fluxo acima o passo em que ela costuma travar."
         ],
         en: [
-            "Decisions don't stall from lack of data. They stall from incompatible cognitive architectures operating on the same problem — or from systemic pressure that cancels the ability to act on what's already known.\n\n→ Does your stuck decision need more information or a reconfiguration of the decision environment?",
-            "There is a difference between a postponed decision and a blocked decision. Postponed can be resolved with clarity and urgency. Blocked requires structural intervention.\n\n→ What happens when you try to advance the decision?",
-            "The most costly moment in any decision system is when the intervention window is open but not recognized as such. Each week of inaction amplifies the cost.\n\n→ How long has this blockage existed?"
+            "Decisions rarely stall for lack of data. More often: nobody knows who has the final word, each person answers a different question, or the decision changes shape on its way to whoever executes.\n\n→ Does your stuck decision need more information, or more clarity on who decides?",
+            "There is a difference between a postponed decision and an ownerless one. A postponed one needs a date and a priority. An ownerless one needs someone named, with criteria and a deadline.\n\n→ What happens when someone tries to close this decision?",
+            "A good starting point is to tell the story of a decision that got stuck: who raised it, who weighed in, who could have said yes, where it stopped.\n\n→ If you like, mark on the flow above the step where it tends to get stuck."
         ]
     },
 
     // Price / Preço
     price: {
         pt: [
-            "Os engajamentos são estruturados com base na complexidade do ambiente e na profundidade do realinhamento necessário — não em horas ou pacotes padronizados.\n\nO primeiro passo é um diagnóstico de contexto. A partir daí, o escopo determina o investimento.\n\n→ Solicitar acesso: intelligence@jannuzzelli.pro",
-            "Acesso estratégico não começa com uma proposta de preço — começa com precisão de diagnóstico. Sem entender a profundidade do problema, qualquer número seria arbitrário.\n\n→ Você pode descrever brevemente o seu contexto? Use o protocolo abaixo.",
-            "O custo de uma intervenção bem estruturada é sempre menor que o custo do problema que ela resolve. A questão relevante não é quanto custa — é quanto custa não resolver.\n\n→ Qual o impacto estimado de não resolver isso nos próximos 90 dias?"
+            "Ainda não publico preço. O valor depende da decisão em foco e do porte da empresa, e só faz sentido depois de uma primeira conversa.\n\n→ Para começar: intelligence@jannuzzelli.pro",
+            "A primeira conversa serve para ver se o diagnóstico faz sentido para você. Se fizer, o escopo e as condições ficam claros antes de qualquer compromisso.\n\n→ Use as perguntas abaixo ou escreva direto: intelligence@jannuzzelli.pro",
+            "Prefiro não dar um número solto: sem conhecer a decisão e o contexto, ele seria um chute.\n\n→ Quer descrever brevemente o seu caso nas perguntas abaixo?"
         ],
         en: [
-            "Engagements are structured based on the complexity of the environment and the depth of realignment required — not hours or standardized packages.\n\nThe first step is a context diagnostic. From there, scope determines investment.\n\n→ Request access: intelligence@jannuzzelli.pro",
-            "Strategic access doesn't start with a price proposal — it starts with diagnostic precision. Without understanding the depth of the problem, any number would be arbitrary.\n\n→ Can you briefly describe your context? Use the protocol below.",
-            "The cost of a well-structured intervention is always lower than the cost of the problem it resolves. The relevant question isn't what it costs — it's what it costs not to resolve.\n\n→ What is the estimated impact of not resolving this in the next 90 days?"
+            "I do not publish a price yet. The value depends on the decision in focus and the size of the company, and only makes sense after a first conversation.\n\n→ To start: intelligence@jannuzzelli.pro",
+            "The first conversation is to see whether the diagnostic makes sense for you. If it does, scope and terms become clear before any commitment.\n\n→ Use the questions below or write directly: intelligence@jannuzzelli.pro",
+            "I prefer not to give a loose number: without knowing the decision and the context, it would be a guess.\n\n→ Would you like to briefly describe your case in the questions below?"
         ]
     },
 
     // Process / Como Funciona
     process: {
         pt: [
-            "O processo começa com um diagnóstico de contexto — não genérico, mas calibrado ao seu ambiente específico. A partir disso, identificamos a variável de controle: o ponto de alavanca que, quando movido, desobstrui o sistema.\n\nFormatos: sessões intensivas, acompanhamento de ciclo ou intervenção pontual de alta precisão.",
-            "Fase 1: Diagnóstico e mapeamento do sistema de decisão.\nFase 2: Identificação das variáveis de controle e bloqueadores estruturais.\nFase 3: Reconfiguração da arquitetura cognitiva.\nFase 4: Implementação e verificação de velocidade.\n\n→ Em qual fase você acha que seu sistema mais precisa de intervenção?",
-            "Não trabalho com metodologias genéricas aplicadas a contextos específicos. O processo é construído para o problema — não o contrário.\n\n→ O que você já tentou que não funcionou?"
+            "O ponto de partida é uma decisão concreta da sua empresa. A partir dela, conversamos com as pessoas que participaram, reconstruímos o caminho e comparamos o que está no papel com o que acontece de fato.\n\nO resultado é um mapa de uma página e três passos para os 30 dias seguintes.",
+            "1. Uma primeira conversa para escolher a decisão.\n2. Conversas individuais com quem participou dela.\n3. O mapa: quem decide, como e onde trava.\n4. Uma devolutiva, com três passos para os 30 dias seguintes.\n\n→ Em qual desses passos você tem mais dúvida?",
+            "A decisão continua sendo da sua empresa. O mapa mostra onde a forma de decidir precisa mudar; executar a mudança é com você.\n\n→ O que você já tentou que não funcionou?"
         ],
         en: [
-            "The process starts with a context diagnostic — not generic, but calibrated to your specific environment. From there, we identify the control variable: the leverage point that, when moved, unblocks the system.\n\nFormats: intensive sessions, cycle accompaniment, or high-precision targeted intervention.",
-            "Phase 1: Diagnosis and mapping of the decision system.\nPhase 2: Identification of control variables and structural blockers.\nPhase 3: Cognitive architecture reconfiguration.\nPhase 4: Implementation and velocity verification.\n\n→ In which phase do you think your system most needs intervention?",
-            "I don't work with generic methodologies applied to specific contexts. The process is built for the problem — not the other way around.\n\n→ What have you tried that didn't work?"
+            "The starting point is one concrete decision in your company. From there, we talk with the people who took part, reconstruct the path, and compare what is on paper with what actually happens.\n\nThe result is a one-page map and three steps for the next 30 days.",
+            "1. A first conversation to choose the decision.\n2. Individual conversations with those who took part in it.\n3. The map: who decides, how, and where it gets stuck.\n4. A debrief, with three steps for the next 30 days.\n\n→ Which of these steps do you have the most questions about?",
+            "The decision stays with your company. The map shows where the way of deciding has to change; carrying out the change is up to you.\n\n→ What have you tried that did not work?"
         ]
     },
 
     // Experience / Experiência
     experience: {
         pt: [
-            "Atuação em ecossistemas de inovação internacionais: MIT, NASA, Google, Distrito. Organizações premiadas em setores de alta complexidade: financeiro, saúde, tecnologia, consumo e inovação corporativa.",
-            "Mais de uma década operando em ambientes onde as ferramentas convencionais de gestão chegam ao seu limite. O diferencial não é o histórico — é a capacidade de ver o que o sistema não consegue ver de dentro.",
-            "Os casos apresentados no site são ilustrativos e compostos; detalhes e métricas foram adaptados para demonstração. Os setores incluem gestão de ativos, SaaS B2B, redes hospitalares, empresas familiares e hubs de inovação corporativa.\n\n→ Qual setor ou tipo de problema é mais próximo do seu contexto?"
+            "Sou mentor no NASA International Space Apps Challenge Brasil e no Techstars Startup Weekend Ouro Preto, e palestrante no NASA Talks. Há mais detalhes no currículo interativo.",
+            "O diferencial não é o histórico: é a capacidade de ver o que a empresa não enxerga de dentro, olhando como as decisões realmente são tomadas.",
+            "As situações mostradas no site são ilustrativas, compostas a partir de padrões gerais. Não são clientes nem resultados.\n\n→ Qual tipo de situação é mais próximo do seu contexto?"
         ],
         en: [
-            "Operations in international innovation ecosystems: MIT, NASA, Google, Distrito. Award-winning organizations across high-complexity sectors: financial, healthcare, technology, consumer, and corporate innovation.",
-            "Over a decade operating in environments where conventional management tools reach their limit. The differentiator isn't the track record — it's the ability to see what the system cannot see from within.",
-            "The cases presented on this site are illustrative composites; details and metrics have been adapted for demonstration. Sectors include asset management, SaaS B2B, hospital networks, family businesses, and corporate innovation hubs.\n\n→ Which sector or problem type is closest to your context?"
+            "I am a mentor at NASA International Space Apps Challenge Brazil and Techstars Startup Weekend Ouro Preto, and a speaker at NASA Talks. More detail is in the interactive CV.",
+            "The differentiator is not the track record: it is the ability to see what a company cannot see from the inside, by looking at how decisions are actually made.",
+            "The situations shown on this site are illustrative, composed from general patterns. They are not clients or results.\n\n→ Which kind of situation is closest to your context?"
         ]
     },
 
     // Contact / Contato
     contact: {
         pt: [
-            "Canal de acesso estratégico:\n→ intelligence@jannuzzelli.pro\n→ WhatsApp: +55 12 98121-6006\n\nOu use o Protocolo de Acesso abaixo — suas respostas são lidas antes do primeiro contato.",
+            "Para falar comigo:\n→ intelligence@jannuzzelli.pro\n→ WhatsApp: +55 12 98121-6006\n\nOu use as perguntas abaixo — suas respostas são lidas antes do primeiro contato.",
             "O primeiro contato não é uma call de vendas. É um mapeamento inicial do seu contexto para avaliar se e como uma intervenção faz sentido.\n\n→ Use o formulário abaixo ou escreva diretamente: intelligence@jannuzzelli.pro",
             "Se você chegou até aqui, provavelmente há algo no seu sistema que precisa de reconfiguração. O próximo passo é uma conversa — sem compromisso, com precisão.\n\n→ intelligence@jannuzzelli.pro | +55 12 98121-6006"
         ],
         en: [
-            "Strategic access channel:\n→ intelligence@jannuzzelli.pro\n→ WhatsApp: +55 12 98121-6006\n\nOr use the Access Protocol below — your responses are read before the first contact.",
+            "To reach me:\n→ intelligence@jannuzzelli.pro\n→ WhatsApp: +55 12 98121-6006\n\nOr use the questions below — your answers are read before the first contact.",
             "The first contact is not a sales call. It's an initial mapping of your context to assess if and how an intervention makes sense.\n\n→ Use the form below or write directly: intelligence@jannuzzelli.pro",
             "If you've gotten here, there's likely something in your system that needs reconfiguration. The next step is a conversation — no commitment, with precision.\n\n→ intelligence@jannuzzelli.pro | +55 12 98121-6006"
         ]
@@ -183,28 +183,28 @@ const KB = {
     // Complexity / Complexidade
     complexity: {
         pt: [
-            "Complexidade não gerenciada não cresce linearmente — cresce exponencialmente. O que começa como ambiguidade gerenciável se torna, em 6 a 12 meses, paralisia sistêmica.\n\n→ Como sua organização está gerenciando a complexidade hoje?",
-            "Alta complexidade não é um problema de informação — é um problema de estrutura de processamento. Com a arquitetura certa, os mesmos dados produzem decisões completamente diferentes.\n\n→ Qual é a sua maior fonte de complexidade não estruturada agora?",
-            "Ambientes de alta complexidade requerem arquiteturas de decisão específicas — não frameworks genéricos escalados para cima. O que funciona em ambientes simples destrói ambientes complexos.\n\n→ Qual o seu ambiente de decisão mais crítico?"
+            "Quando a empresa cresce, o número de decisões e de pessoas envolvidas cresce junto. O que se resolvia no corredor passa a pedir regra: quem propõe, quem concorda, quem decide.\n\n→ Como isso está acontecendo na sua empresa hoje?",
+            "Complexidade não é só informação demais: é decisão que depende de muita gente sem que esteja claro o papel de cada um. Com os papéis claros, os mesmos dados levam a decisões mais rápidas.\n\n→ Qual é a sua maior fonte de confusão de papéis agora?",
+            "O que funciona com 15 pessoas costuma não funcionar com 40. O mapa mostra o que precisa ser reescrito antes que o atrito vire rotina.\n\n→ Em que faixa de tamanho a sua empresa está?"
         ],
         en: [
-            "Unmanaged complexity doesn't grow linearly — it grows exponentially. What starts as manageable ambiguity becomes, in 6 to 12 months, systemic paralysis.\n\n→ How is your organization managing complexity today?",
-            "High complexity isn't an information problem — it's a processing structure problem. With the right architecture, the same data produces completely different decisions.\n\n→ What is your biggest source of unstructured complexity right now?",
-            "High-complexity environments require specific decision architectures — not generic frameworks scaled up. What works in simple environments destroys complex ones.\n\n→ What is your most critical decision environment?"
+            "When a company grows, the number of decisions and of people involved grows with it. What used to be settled in the hallway now needs rules: who proposes, who agrees, who decides.\n\n→ How is that playing out in your company today?",
+            "Complexity is not just too much information: it is a decision that depends on many people without each role being clear. With clear roles, the same data leads to faster decisions.\n\n→ What is your biggest source of role confusion right now?",
+            "What works with 15 people often does not work with 40. The map shows what needs rewriting before the friction becomes routine.\n\n→ What size range is your company in?"
         ]
     },
 
     // Default / Fallback
     fallback: {
         pt: [
-            "Sistema cognitivo ativo. O que você digitou não corresponde a um gatilho conhecido — mas isso é interessante.\n\nTente: 'ARAM', 'como funciona', 'preço', 'estratégia', 'decisão', 'complexidade', 'contato'\n\nOu simplesmente descreva o que está travado no seu ambiente agora.",
-            "Input registrado. Para navegar este sistema de forma mais eficiente:\n\n→ 'ARAM' — sobre o método\n→ 'processo' — como funciona\n→ 'casos' — casos ilustrativos\n→ 'contato' — próximo passo\n→ 'preço' — estrutura de engajamento",
-            "Sinal detectado — frequência não reconhecida. Seja mais específico sobre o que você está buscando: método, processo, resultados, ou quer iniciar um diagnóstico direto?"
+            "Não reconheci o que você digitou, mas vale conversar.\n\nTente: 'método', 'como funciona', 'preço', 'estratégia', 'decisão', 'contato'\n\nOu descreva, com suas palavras, qual decisão está parada na sua empresa.",
+            "Para navegar por aqui:\n\n→ 'método' — o que é e como funciona\n→ 'processo' — como funciona na prática\n→ 'casos' — situações ilustrativas\n→ 'contato' — próximo passo\n→ 'preço' — como falo de valores",
+            "Seja mais específico sobre o que você procura: o método, o processo, ou quer começar pela decisão que está parada?"
         ],
         en: [
-            "Cognitive system active. What you typed doesn't correspond to a known trigger — but that's interesting.\n\nTry: 'ARAM', 'how it works', 'price', 'strategy', 'decision', 'complexity', 'contact'\n\nOr simply describe what's stuck in your environment right now.",
-            "Input registered. To navigate this system more efficiently:\n\n→ 'ARAM' — about the method\n→ 'process' — how it works\n→ 'cases' — illustrative cases\n→ 'contact' — next step\n→ 'price' — engagement structure",
-            "Signal detected — unrecognized frequency. Be more specific about what you're looking for: method, process, results, or do you want to initiate a direct diagnostic?"
+            "I did not recognize what you typed, but it is worth a conversation.\n\nTry: 'method', 'how it works', 'price', 'strategy', 'decision', 'contact'\n\nOr describe, in your own words, which decision is stuck in your company.",
+            "To navigate here:\n\n→ 'method' — what it is and how it works\n→ 'process' — how it works in practice\n→ 'cases' — illustrative situations\n→ 'contact' — next step\n→ 'price' — how I talk about fees",
+            "Be more specific about what you are looking for: the method, the process, or would you rather start with the decision that is stuck?"
         ]
     },
 

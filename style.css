@@ -253,7 +253,7 @@ body {
 
 .hero-highlight {
     font-family: var(--font-body);
-    margin-bottom: 65px;
+    margin-bottom: 34px;
     font-size: clamp(1rem, 1.8vw, 1.2rem);
     font-weight: 400;
     color: rgba(255, 255, 255, 0.55);
@@ -1255,4 +1255,421 @@ body .asm-sub {
 
 .intake-privacy a:hover {
     color: var(--c-accent);
+}
+
+
+/* ====================== ALINHAMENTO 14/12 — HERO, FLUXO, RODAPÉ ====================== */
+.hero-lede {
+    font-family: var(--font-body);
+    max-width: 540px;
+    margin: 0 auto 16px;
+    font-size: clamp(0.92rem, 1.5vw, 1.02rem);
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.hero-sig {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--c-accent);
+    margin: 0 auto 52px;
+    opacity: 0.9;
+}
+
+.footer-sig {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--c-accent);
+    margin: 18px 0 4px;
+    text-align: center;
+}
+
+.footer-sig-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 0 26px;
+    text-align: center;
+}
+
+/* ---- Fluxo da decisão ---- */
+.jnz-flow {
+    position: relative;
+    padding: 110px 0 120px;
+    isolation: isolate;
+}
+
+.jnz-flow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.15));
+}
+
+.flow-container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.flow-micro {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 18px;
+}
+
+.flow-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 20px;
+}
+
+.flow-sub {
+    font-family: var(--font-body);
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.62);
+    margin-bottom: 64px;
+}
+
+.flow-rail {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0;
+    padding-top: 6px;
+}
+
+.flow-line {
+    position: absolute;
+    top: 16px;
+    left: 6.25%;
+    right: 6.25%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05));
+}
+
+.flow-pulse {
+    --p: 0%;
+    position: absolute;
+    top: -2px;
+    left: var(--p);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--c-accent);
+    box-shadow: 0 0 14px 3px var(--c-accent-glow);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.flow-node {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    background: none;
+    border: 0;
+    padding: 0 2px 8px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.55);
+    font: inherit;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.flow-dot {
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: #020304;
+    position: relative;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.flow-dot::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    transition: background 0.25s ease;
+}
+
+.flow-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.flow-name {
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.flow-node:hover,
+.flow-node:focus-visible,
+.flow-node.active {
+    color: rgba(255, 255, 255, 0.95);
+    outline: none;
+}
+
+.flow-node:hover .flow-dot,
+.flow-node:focus-visible .flow-dot,
+.flow-node.active .flow-dot {
+    border-color: var(--c-accent);
+    box-shadow: 0 0 18px var(--c-accent-glow);
+    transform: scale(1.12);
+}
+
+.flow-node:hover .flow-dot::after,
+.flow-node.active .flow-dot::after {
+    background: var(--c-accent);
+}
+
+.flow-node:focus-visible .flow-dot {
+    outline: 1px dashed rgba(255, 255, 255, 0.6);
+    outline-offset: 4px;
+}
+
+.flow-node.marked .flow-dot {
+    border-color: #ffb454;
+    box-shadow: 0 0 20px rgba(255, 180, 84, 0.45);
+}
+
+.flow-node.marked .flow-dot::after {
+    background: #ffb454;
+}
+
+.flow-node.marked .flow-num {
+    color: #ffb454;
+}
+
+.flow-panel {
+    margin-top: 44px;
+    min-height: 176px;
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 2px;
+    padding: 28px 30px;
+    transition: border-color 0.3s ease;
+}
+
+.flow-panel-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--c-accent);
+    margin-bottom: 10px;
+}
+
+.flow-panel-name {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 8px;
+}
+
+.flow-panel-desc {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 620px;
+}
+
+.flow-panel-stall {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 0.5px solid rgba(255, 255, 255, 0.1);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.flow-panel-stall[hidden],
+.flow-actions[hidden],
+.flow-cta[hidden],
+.intake-stall[hidden] {
+    display: none;
+}
+
+.flow-panel-stall-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    color: #ffb454;
+    margin-bottom: 4px;
+}
+
+.flow-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.flow-mark,
+.flow-cta {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 12px 18px;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.flow-mark {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.82);
+    border: 0.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.flow-mark:hover {
+    border-color: #ffb454;
+    color: #ffb454;
+}
+
+.flow-mark.on {
+    border-color: #ffb454;
+    color: #ffb454;
+    background: rgba(255, 180, 84, 0.08);
+}
+
+.flow-cta {
+    color: #020304;
+    background: var(--c-accent);
+    border: 0.5px solid var(--c-accent);
+    box-shadow: 0 0 22px rgba(0, 196, 255, 0.2);
+}
+
+.flow-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 30px rgba(0, 196, 255, 0.4);
+}
+
+.intake-stall {
+    margin-top: 22px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: baseline;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.85);
+    border: 0.5px solid rgba(255, 180, 84, 0.45);
+    background: rgba(255, 180, 84, 0.06);
+    padding: 10px 14px;
+    border-radius: 2px;
+}
+
+.intake-stall-label {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    color: #ffb454;
+}
+
+.intake-stall-clear {
+    background: none;
+    border: 0;
+    color: rgba(255, 255, 255, 0.55);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+    .flow-rail {
+        grid-template-columns: repeat(4, 1fr);
+        row-gap: 22px;
+    }
+
+    .flow-line {
+        display: none;
+    }
+
+    .flow-name {
+        font-size: 12px;
+    }
+
+    .flow-panel {
+        padding: 22px 20px;
+    }
+
+    .hero-sig {
+        margin-bottom: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .flow-node,
+    .flow-dot,
+    .flow-cta {
+        transition: none;
+    }
+}
+
+
+/* ---- Rascunho do mapa ---- */
+.jnz-map { position: relative; padding: 40px 0 130px; isolation: isolate; }
+.map-container { max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
+.map-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 56px; align-items: start; }
+.map-form { padding-top: 6px; }
+.map-dec-label { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: var(--c-accent); margin-bottom: 8px; }
+.map-input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.92); font-family: var(--font-body); font-size: 15px; padding: 9px 0; border-radius: 0; transition: border-color .25s ease; }
+.map-input::placeholder { color: rgba(255, 255, 255, 0.3); }
+.map-input:focus { outline: none; border-bottom-color: var(--c-accent); }
+.map-input-lg { font-family: var(--font-display); font-size: 19px; font-weight: 500; margin-bottom: 30px; }
+.map-rows { display: grid; gap: 15px; }
+.map-row label { display: block; font-family: var(--font-display); font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, 0.72); margin-bottom: 0; }
+.map-row-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.4); margin-right: 4px; }
+.map-hint { margin-top: 26px; font-family: var(--font-body); font-size: 13px; line-height: 1.65; color: rgba(255, 255, 255, 0.5); }
+.map-preview { position: sticky; top: 28px; }
+#map-canvas { display: block; width: 100%; height: auto; border: 0.5px solid rgba(255, 255, 255, 0.14); border-radius: 2px; background: #020304; box-shadow: 0 0 60px rgba(0, 196, 255, 0.06); }
+.map-insights { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; font-family: var(--font-body); font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.75); }
+.map-insights li::before { content: '— '; color: var(--c-accent); }
+.map-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.map-actions [aria-disabled="true"] { opacity: 0.35; pointer-events: none; }
+.map-actions .flow-cta { display: inline-block; }
+.map-clear { background: none; border: 0; color: rgba(255, 255, 255, 0.55); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-decoration: underline; cursor: pointer; padding: 12px 6px; }
+#intake-stall, #intake-map { margin-right: 10px; }
+@media (max-width: 860px) {
+    .map-grid { grid-template-columns: 1fr; gap: 40px; }
+    .map-preview { position: static; }
+    .map-container { padding: 0 1.25rem; }
 }
