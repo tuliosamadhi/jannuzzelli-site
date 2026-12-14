@@ -151,7 +151,7 @@
             </a>
         </section>
 
-        <!-- ─── COGNITIVE PRESSURE ASSESSMENT ───────────────────────── -->
+        <!-- ─── LEITURA RÁPIDA DA DECISÃO ───────────────────────── -->
         <section class="jnz-assessment" id="assessment">
             <style>
                 .jnz-assessment {
@@ -1065,7 +1065,6 @@
                     const pulse = document.getElementById('flow-pulse');
                     const rail = document.getElementById('flow-rail');
                     let shown = -1, marked = -1;
-                    try { const s = sessionStorage.getItem('jnz_stall'); if (s !== null && STEPS[+s]) marked = +s; } catch (_) {}
 
                     function show(i) {
                         shown = i;
@@ -1093,7 +1092,7 @@
                         }
                         nodes.forEach((n, k) => { n.classList.toggle('marked', k === marked); n.setAttribute('aria-pressed', k === marked ? 'true' : 'false'); });
                         cta.hidden = marked < 0;
-                        try { marked >= 0 ? sessionStorage.setItem('jnz_stall', String(marked)) : sessionStorage.removeItem('jnz_stall'); } catch (_) {} document.dispatchEvent(new CustomEvent('jnz:stall', { detail: marked }));
+                        document.dispatchEvent(new CustomEvent('jnz:stall', { detail: marked }));
                     }
                     window.__jnzClearStall = function () { marked = -1; syncIntake(); if (shown >= 0) show(shown); };
 
@@ -1185,8 +1184,6 @@
     const inputs = [];
     let touched = false, stall = -1;
 
-    try { const s = sessionStorage.getItem('jnz_stall'); if (s !== null && +s >= 0 && +s < 8) stall = +s; } catch (_) {}
-
     L.names.forEach((n, i) => {
         const row = document.createElement('div'); row.className = 'map-row';
         const lab = document.createElement('label'); lab.htmlFor = 'map-r' + i;
@@ -1199,19 +1196,10 @@
     });
     decEl.addEventListener('input', onInput);
 
-    try {
-        const saved = JSON.parse(sessionStorage.getItem('jnz_map') || 'null');
-        if (saved && Array.isArray(saved.r)) {
-            decEl.value = saved.d || ''; saved.r.slice(0, 8).forEach((v, i) => { inputs[i].value = v || ''; });
-            touched = !!(saved.d || saved.r.some(Boolean));
-        }
-    } catch (_) {}
-
     document.addEventListener('jnz:stall', e => { stall = (typeof e.detail === 'number') ? e.detail : -1; draw(); });
 
     function onInput() {
         touched = true;
-        try { sessionStorage.setItem('jnz_map', JSON.stringify({ d: decEl.value, r: inputs.map(i => i.value) })); } catch (_) {}
         draw();
     }
 
@@ -1353,7 +1341,7 @@
     window.__jnzClearMap = function () { window.__jnzMap = ''; const chip = document.getElementById('intake-map'); if (chip) chip.hidden = true; sendBtn.textContent = L.send; };
     clrBtn.addEventListener('click', () => {
         decEl.value = ''; inputs.forEach(i => { i.value = ''; }); touched = false; window.__jnzClearMap();
-        try { sessionStorage.removeItem('jnz_map'); } catch (_) {} draw();
+        draw();
     });
 
     draw();
@@ -2084,7 +2072,7 @@
             </div>
         </section>
 
-        <!-- ─── STRATEGIC ACCESS PROTOCOL ────────────────────────────── -->
+        <!-- ─── CONVERSA INICIAL ────────────────────────────── -->
         <section class="jnz-intake" id="intake">
             <style>
                 .jnz-intake {
