@@ -73,3 +73,6 @@ html[data-theme="light"] .cursor-dot { background: #006E96; }
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Cases: o fundo do hover era um preto fixo; no tema claro vira um papel um pouco mais claro */
+html[data-theme="light"] .case-card:hover { background: rgba(255, 255, 255, 0.68); }
