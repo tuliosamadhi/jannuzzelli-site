@@ -100,12 +100,12 @@ const KB = {
     strategy: {
         pt: [
             "Arquitetura estratégica não é sobre fazer mais planos — é sobre identificar por que os planos existentes não estão sendo executados. A variável de controle raramente está onde parece.\n\n→ Qual decisão estratégica está travada no seu contexto agora?",
-            "O problema não é falta de estratégia. É excesso de complexidade não estruturada operando no mesmo espaço de decisão. Isso cria ruído que anula capacidade de execução.\n\n→ Você consegue identificar onde o ruído começa no seu sistema?",
+            "O problema não é falta de estratégia. É excesso de complexidade não estruturada operando no mesmo espaço de decisão. Isso tira a capacidade de executar.\n\n→ Você consegue identificar onde essa complexidade começa na sua empresa?",
             "Estratégia sem arquitetura cognitiva é velocidade sem direção. O que separa ambientes que avançam dos que ficam em plateau é a qualidade da estrutura de decisão — não a qualidade das ideias.\n\n→ Como funciona o seu processo atual de priorização estratégica?"
         ],
         en: [
             "Strategic architecture isn't about making more plans — it's about identifying why existing plans are not being executed. The control variable is rarely where it appears to be.\n\n→ What strategic decision is currently stuck in your context?",
-            "The problem isn't lack of strategy. It's unstructured complexity operating within the same decision space. This creates noise that cancels execution capacity.\n\n→ Can you identify where the noise starts in your system?",
+            "The problem isn't lack of strategy. It's unstructured complexity operating within the same decision space. This takes away the capacity to execute.\n\n→ Can you identify where that complexity starts in your company?",
             "Strategy without cognitive architecture is speed without direction. What separates advancing environments from plateauing ones is the quality of decision structure — not the quality of ideas.\n\n→ How does your current strategic prioritization process work?"
         ]
     },
@@ -127,13 +127,13 @@ const KB = {
     // Price / Preço
     price: {
         pt: [
-            "Ainda não publico preço. O valor depende da decisão em foco e do porte da empresa, e só faz sentido depois de uma primeira conversa.\n\n→ Para começar: intelligence@jannuzzelli.pro",
-            "A primeira conversa serve para ver se o diagnóstico faz sentido para você. Se fizer, o escopo e as condições ficam claros antes de qualquer compromisso.\n\n→ Use as perguntas abaixo ou escreva direto: intelligence@jannuzzelli.pro",
+            "Não publico preço. O valor depende da decisão em foco e do porte da empresa, e só faz sentido depois de uma primeira conversa.\n\n→ Para começar: intelligence@jannuzzelli.pro",
+            "A primeira conversa serve para ver se o Mapa faz sentido para você. Se fizer, o escopo e as condições ficam claros antes de qualquer compromisso.\n\n→ Use as perguntas abaixo ou escreva direto: intelligence@jannuzzelli.pro",
             "Prefiro não dar um número solto: sem conhecer a decisão e o contexto, ele seria um chute.\n\n→ Quer descrever brevemente o seu caso nas perguntas abaixo?"
         ],
         en: [
-            "I do not publish a price yet. The value depends on the decision in focus and the size of the company, and only makes sense after a first conversation.\n\n→ To start: intelligence@jannuzzelli.pro",
-            "The first conversation is to see whether the diagnostic makes sense for you. If it does, scope and terms become clear before any commitment.\n\n→ Use the questions below or write directly: intelligence@jannuzzelli.pro",
+            "I do not publish a price. The value depends on the decision in focus and the size of the company, and only makes sense after a first conversation.\n\n→ To start: intelligence@jannuzzelli.pro",
+            "The first conversation is to see whether the Map makes sense for you. If it does, scope and terms become clear before any commitment.\n\n→ Use the questions below or write directly: intelligence@jannuzzelli.pro",
             "I prefer not to give a loose number: without knowing the decision and the context, it would be a guess.\n\n→ Would you like to briefly describe your case in the questions below?"
         ]
     },
@@ -143,12 +143,12 @@ const KB = {
         pt: [
             "O ponto de partida é uma decisão concreta da sua empresa. A partir dela, conversamos com as pessoas que participaram, reconstruímos o caminho e comparamos o que está no papel com o que acontece de fato.\n\nO resultado é um mapa de uma página e três passos para os 30 dias seguintes.",
             "1. Uma primeira conversa para escolher a decisão.\n2. Conversas individuais com quem participou dela.\n3. O mapa: quem decide, como e onde trava.\n4. Uma devolutiva, com três passos para os 30 dias seguintes.\n\n→ Em qual desses passos você tem mais dúvida?",
-            "A decisão continua sendo da sua empresa. O mapa mostra onde a forma de decidir precisa mudar; executar a mudança é com você.\n\n→ O que você já tentou que não funcionou?"
+            "A decisão continua sendo da sua empresa. O mapa mostra onde a forma de decidir pode mudar, e a sua empresa conduz essa mudança com o mapa como guia.\n\n→ O que você já tentou que não funcionou?"
         ],
         en: [
             "The starting point is one concrete decision in your company. From there, we talk with the people who took part, reconstruct the path, and compare what is on paper with what actually happens.\n\nThe result is a one-page map and three steps for the next 30 days.",
             "1. A first conversation to choose the decision.\n2. Individual conversations with those who took part in it.\n3. The map: who decides, how, and where it gets stuck.\n4. A debrief, with three steps for the next 30 days.\n\n→ Which of these steps do you have the most questions about?",
-            "The decision stays with your company. The map shows where the way of deciding has to change; carrying out the change is up to you.\n\n→ What have you tried that did not work?"
+            "The decision stays with your company. The map shows where the way of deciding can change, and your company leads that change with the map as a guide.\n\n→ What have you tried that did not work?"
         ]
     },
 
@@ -156,12 +156,12 @@ const KB = {
     experience: {
         pt: [
             "Sou mentor no NASA International Space Apps Challenge Brasil e no Techstars Startup Weekend Ouro Preto, e palestrante no NASA Talks. Há mais detalhes no currículo interativo.",
-            "O diferencial não é o histórico: é a capacidade de ver o que a empresa não enxerga de dentro, olhando como as decisões realmente são tomadas.",
+            "O diferencial é olhar como as decisões realmente são tomadas, o que quase nunca é visível de dentro da empresa.",
             "As situações mostradas no site são ilustrativas, compostas a partir de padrões gerais. Não são clientes nem resultados.\n\n→ Qual tipo de situação é mais próximo do seu contexto?"
         ],
         en: [
             "I am a mentor at NASA International Space Apps Challenge Brazil and Techstars Startup Weekend Ouro Preto, and a speaker at NASA Talks. More detail is in the interactive CV.",
-            "The differentiator is not the track record: it is the ability to see what a company cannot see from the inside, by looking at how decisions are actually made.",
+            "The differentiator is looking at how decisions are actually made, which is almost never visible from inside the company.",
             "The situations shown on this site are illustrative, composed from general patterns. They are not clients or results.\n\n→ Which kind of situation is closest to your context?"
         ]
     },
@@ -170,13 +170,13 @@ const KB = {
     contact: {
         pt: [
             "Para falar comigo:\n→ intelligence@jannuzzelli.pro\n→ WhatsApp: +55 12 98121-6006\n\nOu use as perguntas abaixo — suas respostas são lidas antes do primeiro contato.",
-            "O primeiro contato não é uma call de vendas. É um mapeamento inicial do seu contexto para avaliar se e como uma intervenção faz sentido.\n\n→ Use o formulário abaixo ou escreva diretamente: intelligence@jannuzzelli.pro",
-            "Se você chegou até aqui, provavelmente há algo no seu sistema que precisa de reconfiguração. O próximo passo é uma conversa — sem compromisso, com precisão.\n\n→ intelligence@jannuzzelli.pro | +55 12 98121-6006"
+            "O primeiro contato é um mapeamento inicial do seu contexto, para ver se e como o trabalho faz sentido.\n\n→ Use o formulário abaixo ou escreva diretamente: intelligence@jannuzzelli.pro",
+            "Se esta leitura fez sentido, o próximo passo é uma conversa, sem compromisso.\n\n→ intelligence@jannuzzelli.pro | +55 12 98121-6006"
         ],
         en: [
             "To reach me:\n→ intelligence@jannuzzelli.pro\n→ WhatsApp: +55 12 98121-6006\n\nOr use the questions below — your answers are read before the first contact.",
-            "The first contact is not a sales call. It's an initial mapping of your context to assess if and how an intervention makes sense.\n\n→ Use the form below or write directly: intelligence@jannuzzelli.pro",
-            "If you've gotten here, there's likely something in your system that needs reconfiguration. The next step is a conversation — no commitment, with precision.\n\n→ intelligence@jannuzzelli.pro | +55 12 98121-6006"
+            "The first contact is an initial mapping of your context, to see if and how the work makes sense.\n\n→ Use the form below or write directly: intelligence@jannuzzelli.pro",
+            "If this made sense to you, the next step is a conversation, with no commitment.\n\n→ intelligence@jannuzzelli.pro | +55 12 98121-6006"
         ]
     },
 
@@ -199,12 +199,12 @@ const KB = {
         pt: [
             "Não reconheci o que você digitou, mas vale conversar.\n\nTente: 'método', 'como funciona', 'preço', 'estratégia', 'decisão', 'contato'\n\nOu descreva, com suas palavras, qual decisão está parada na sua empresa.",
             "Para navegar por aqui:\n\n→ 'método' — o que é e como funciona\n→ 'processo' — como funciona na prática\n→ 'casos' — situações ilustrativas\n→ 'contato' — próximo passo\n→ 'preço' — como falo de valores",
-            "Seja mais específico sobre o que você procura: o método, o processo, ou quer começar pela decisão que está parada?"
+            "Me conte um pouco mais: o método, o processo ou começar pela decisão que está parada?"
         ],
         en: [
             "I did not recognize what you typed, but it is worth a conversation.\n\nTry: 'method', 'how it works', 'price', 'strategy', 'decision', 'contact'\n\nOr describe, in your own words, which decision is stuck in your company.",
             "To navigate here:\n\n→ 'method' — what it is and how it works\n→ 'process' — how it works in practice\n→ 'cases' — illustrative situations\n→ 'contact' — next step\n→ 'price' — how I talk about fees",
-            "Be more specific about what you are looking for: the method, the process, or would you rather start with the decision that is stuck?"
+            "Tell me a little more: the method, the process, or would you rather start with the decision that is stuck?"
         ]
     },
 
@@ -270,8 +270,8 @@ function generateResponse(query) {
     // Add CTA after 2+ interactions
     if (interactionCount >= 2 && topic !== 'contact') {
         const ctaLines = {
-            pt: '\n\n— Para iniciar um diagnóstico real: use o protocolo de acesso abaixo.',
-            en: '\n\n— To initiate a real diagnostic: use the access protocol below.'
+            pt: '\n\n— Para continuar: use as perguntas abaixo.',
+            en: '\n\n— To continue: use the questions below.'
         };
         if (!response.includes('→')) {
             response += ctaLines[lang];
