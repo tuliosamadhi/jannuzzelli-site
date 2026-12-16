@@ -1,0 +1,75 @@
+/* ====================== TEMA CLARO / ESCURO ======================
+   O style.css e os blocos <style> do index.html usam as variáveis abaixo (--fg, --bg-rgb, --c-*).
+   Escuro = a marca como sempre foi (#020304, ciano #00C4FF, dourado #E6D088): valores padrão do :root.
+   Claro   = papel quente, texto #0C1116, azul e dourado mais fechados para dar contraste.
+   Ilhas   = capa, hero, produtos 02-04, mapa e terminal ficam pretos nos dois temas (a identidade).
+   O tema vem do atributo data-theme no <html>, posto por tema.js.
+   Para desligar: remover este link, tema.js e as variáveis do style.css (ou voltar ao backup). */
+
+:root {
+    --fg: 255, 255, 255;
+    --bg-rgb: 2, 3, 4;
+    --c-strong: #fff;
+}
+
+html[data-theme="light"] {
+    color-scheme: light;
+    --fg: 12, 17, 22;
+    --bg-rgb: 240, 236, 231;
+    --c-bg: #F0ECE7;
+    --c-accent: #006E96;
+    --c-accent-rgb: 0, 110, 150;
+    --c-accent-glow: rgba(0, 110, 150, 0.28);
+    --c-strong: #0C1116;
+    --c-text: rgba(12, 17, 22, 0.9);
+    --c-text-mid: rgba(12, 17, 22, 0.78);
+    --c-text-low: rgba(12, 17, 22, 0.68);
+    --c-text-muted: rgba(12, 17, 22, 0.62);
+    --c-border: rgba(12, 17, 22, 0.16);
+    --c-border-strong: rgba(12, 17, 22, 0.32);
+    --c-surface: rgba(255, 255, 255, 0.66);
+}
+
+/* Ilhas escuras dentro do tema claro: repetem os valores do escuro */
+html[data-theme="light"] :is(.header, .hero, .nv-prods, .jnz-map, .ai-terminal-section, .intake-terminal, .terminal-window, footer) {
+    --fg: 255, 255, 255;
+    --bg-rgb: 2, 3, 4;
+    --c-bg: #020304;
+    --c-accent: #00c4ff;
+    --c-accent-rgb: 0, 196, 255;
+    --c-accent-glow: rgba(0, 196, 255, 0.38);
+    --c-strong: #fff;
+    --c-text: rgba(255, 255, 255, 0.88);
+    --c-text-mid: rgba(255, 255, 255, 0.75);
+    --c-text-low: rgba(255, 255, 255, 0.55);
+    --c-text-muted: rgba(255, 255, 255, 0.6);
+    --c-border: rgba(255, 255, 255, 0.14);
+    --c-border-strong: rgba(255, 255, 255, 0.28);
+    --c-surface: rgba(0, 0, 0, 0.35);
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Janelas de terminal: vidro escuro sólido sobre o papel */
+html[data-theme="light"] :is(.intake-terminal, .terminal-window) {
+    background: rgba(8, 11, 14, 0.94);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 18px 48px rgba(12, 17, 22, 0.22);
+}
+
+/* Fundo da página: o canvas do narrativa.js pinta por região; sem JS vale a cor do tema */
+html[data-theme="light"] body { background: #F0ECE7; }
+
+/* Elementos que tinham cor fixa */
+html[data-theme="light"] .flow-cta { color: #fff; }
+html[data-theme="light"] .jnz-flow svg [fill="#020304"] { fill: var(--c-bg); }
+html[data-theme="light"] .jnz-flow svg [stroke="#020304"] { stroke: var(--c-bg); }
+html[data-theme="light"] .jnz-flow svg [fill="#F2EFE6"],
+html[data-theme="light"] .jnz-flow svg [fill="#fff"] { fill: #0C1116; }
+
+/* Cursor e brilho de varredura antigos: o fundo novo substitui o movimento permanente */
+html[data-theme="light"] .cursor-dot { background: #006E96; }
+
+/* Transição entre temas: sem animação em quem pediu movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
