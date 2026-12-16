@@ -31,7 +31,7 @@ html[data-theme="light"] {
 }
 
 /* Ilhas escuras dentro do tema claro: repetem os valores do escuro */
-html[data-theme="light"] :is(.header, .hero, .nv-prods, .jnz-map, .ai-terminal-section, .intake-terminal, .terminal-window) {
+html[data-theme="light"] :is(.header, .hero, .nv-prods, .jnz-map, .ai-terminal-section, .intake-terminal, .terminal-window, footer) {
     --fg: 255, 255, 255;
     --bg-rgb: 2, 3, 4;
     --c-bg: #020304;
