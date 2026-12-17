@@ -442,3 +442,24 @@ html[data-theme="light"] .nv-claro.nv-dor .nv-title em { color: var(--nv-hot); }
     .nv-scene:nth-child(even) .nv-scene-art { order: 0; }
     .nv-dor .nv-head { margin-bottom: 40px; }
 }
+
+/* ====================== PROVA E ENTREGA · 17/12/2026 ======================
+   Bloco "O que você recebe" (com mapa de exemplo) e "Onde já atuei". Usa as variáveis de .nv e .nv-claro. */
+.nv-facts { margin: 8px 0 0; padding: 0; }
+.nv-facts > div { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 18px; padding: 15px 0; border-top: 1px solid var(--nv-line); }
+.nv-facts dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nv-gold); padding-top: 4px; }
+.nv-facts dd { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--nv-mid); }
+.nv-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 56px; }
+.nv-pair > div { border-left: 2px solid var(--nv-gold); padding: 4px 0 4px 22px; }
+.nv-pair h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--nv-text); margin: 0 0 10px; }
+.nv-pair p { font-family: var(--font-body); font-size: 16px; line-height: 1.65; color: var(--nv-mid); margin: 0; }
+.nv-atuei-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 8px; }
+.nv-atuei-item { border: 1px solid var(--nv-line); background: var(--nv-card); padding: 26px 26px 24px; }
+.nv-atuei-item h3 { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: var(--nv-text); margin: 0 0 8px; }
+.nv-atuei-item .nv-atuei-role { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--nv-gold); margin: 0 0 12px; }
+.nv-atuei-item p { font-family: var(--font-body); font-size: 15px; line-height: 1.65; color: var(--nv-mid); margin: 0; }
+.nv-atuei-item .nv-atuei-proof { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--nv-line); font-size: 14px; color: var(--nv-text); }
+@media (max-width: 860px) {
+    .nv-pair, .nv-atuei-grid { grid-template-columns: minmax(0, 1fr); }
+    .nv-facts > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
