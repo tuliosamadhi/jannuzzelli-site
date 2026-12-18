@@ -131,12 +131,15 @@
         pulses.length = 0; rings.length = 0; sparks.length = 0; waves.length = 0;
     }
     function mod(a, m) { return ((a % m) + m) % m; }
+    // Depois da primeira tela o fundo fica calmo: a rede continua la, e so se mexe (e solta pulsos) durante a rolagem.
+    function calma() { return scrollY > H * 0.85; }
 
-    function layout(dt) {
+    function layout(dt, mv) {
         var i, j, n;
+        if (mv == null) mv = 1;
         for (i = 0; i < N; i++) {
             n = nodes[i];
-            n.x = mod(n.x + n.vx * dt, W); n.y = mod(n.y + n.vy * dt, H);
+            n.x = mod(n.x + n.vx * dt * mv, W); n.y = mod(n.y + n.vy * dt * mv, H);
             n.glow = Math.max(0, n.glow - dt * 1.3);
             px[i] = n.x; py[i] = mod(n.y - scrollY * 0.05 * n.z, H);
             adj[i].length = 0;
@@ -168,9 +171,10 @@
     }
 
     function step(dt) {
-        layout(dt);
+        var act = calma() ? Math.min(1, Math.abs(vel) / 250) : 1;
+        layout(dt, act);
         spawnT -= dt * (1 + Math.min(Math.abs(vel) / 900, 2.2));
-        if (spawnT <= 0) { spawn((Math.random() * N) | 0); spawnT = (W < 700 ? 1.0 : 0.62) * (0.6 + Math.random() * 0.8); }
+        if (spawnT <= 0) { if (act > 0.25) spawn((Math.random() * N) | 0); spawnT = (W < 700 ? 1.0 : 0.62) * (0.6 + Math.random() * 0.8); }
         var i, p;
         for (i = pulses.length - 1; i >= 0; i--) {
             p = pulses[i];
@@ -269,6 +273,11 @@
         var dt = Math.min(0.05, (ts - last) / 1000 || 0.016); last = ts;
         if (dt > 0.028) { if (++slow > 50 && !shrunk) { shrunk = true; size(); } } else if (slow > 0) slow--;
         step(dt); draw();
+        if (calma() && Math.abs(vel) < 8 && !pulses.length && !rings.length && !sparks.length && !waves.length) {
+            var vivo = false;
+            for (var q = 0; q < N; q++) if (nodes[q].glow > 0.02) { vivo = true; break; }
+            if (!vivo) { running = false; return; }
+        }
         window.requestAnimationFrame(frame);
     }
     function start() { if (running || reduce) return; running = true; last = performance.now(); window.requestAnimationFrame(frame); }
@@ -286,6 +295,7 @@
     var tick = false;
     window.addEventListener('scroll', function () {
         var y = window.pageYOffset || 0; vel += (y - scrollY) / 0.016 * 0.1; scrollY = y;
+        if (!reduce && !running && !doc.hidden) start();
         if (!reduce || tick) return; tick = true;
         window.requestAnimationFrame(function () { tick = false; staticFrame(); });
     }, { passive: true });
@@ -293,13 +303,14 @@
     var rt;
     window.addEventListener('resize', function () {
         clearTimeout(rt);
-        rt = setTimeout(function () { size(); if (reduce) staticFrame(); else warm(); }, 160);
+        rt = setTimeout(function () { size(); if (reduce) staticFrame(); else { warm(); start(); } }, 160);
     });
     doc.addEventListener('visibilitychange', function () { if (doc.hidden) stop(); else start(); });
 
     if (!reduce && fine) {
         var lastMove = 0;
         window.addEventListener('pointermove', function (e) {
+            if (calma()) return;
             var now = e.timeStamp; if (now - lastMove < 420) return; lastMove = now;
             var i = nearest(e.clientX, e.clientY, 170);
             if (i >= 0) { nodes[i].glow = Math.max(nodes[i].glow, 0.6); spawn(i, false, 2); }
@@ -307,6 +318,7 @@
     }
     doc.addEventListener('nv:pulse', function (e) {
         if (reduce) return;
+        start();
         var d = e.detail || {}, i = nearest(d.x, d.y, 1e9);
         if (i < 0) return;
         burst(i, true); rings.push({ x: px[i], y: py[i], age: -0.12, hot: true });
@@ -318,6 +330,7 @@
         var d = e.detail || {};
         if (typeof d.x !== 'number') return;
         waves.push({ x: d.x, y: d.y, age: 0 });
+        start();
         var i = nearest(d.x, d.y, 1e9);
         if (i >= 0) { burst(i, false); for (var k = 0; k < 6; k++) spawn(i, false, 3); }
     });
